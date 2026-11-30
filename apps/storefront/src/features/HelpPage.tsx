@@ -3,7 +3,9 @@ import type { Ticket } from '@rc/types'
 import { CircleCheck, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { type FormEvent, type ReactNode, useId, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
+import { FormAlert, RequiredNote, useErrorFocus } from '../components/form'
 import { Button, Field, describedBy, inputClass } from '../components/ui'
+import { complaintFieldErrors, formatPhone } from '../lib/fields'
 import { paths, waLink } from '../lib/paths'
 import { useTitle } from '../lib/useTitle'
 import { t, tx } from '../i18n'
@@ -146,16 +148,26 @@ function ComplaintForm() {
   const [message, setMessage] = useState(
     linked && !mine ? t('account.help.orderPrefix', { code: linked.code }) : '',
   )
+  const [tried, setTried] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [sent, setSent] = useState<{ code?: string; due: string } | null>(null)
+  const [formRef, focusFirstError] = useErrorFocus<HTMLFormElement>()
   const contact = { name, email, phone }
+  // The shared complaint rule's sentence under each field, once the shopper has pressed Send.
+  const problems = complaintFieldErrors({ subject, message, ...contact })
+  const errors = tried ? problems : {}
+  const fieldError = (key: keyof typeof problems) => {
+    const why = errors[key]
+    return why ? refusalText(why) : null
+  }
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
-    const why = complaintBlocker({ subject, message, contact })
-    if (why) {
-      setError(refusalText(why))
+    if (busy) return
+    setTried(true)
+    if (complaintBlocker({ subject, message, contact })) {
+      focusFirstError()
       return
     }
     setBusy(true)
@@ -207,43 +219,33 @@ function ComplaintForm() {
     )
 
   return (
-    <form className="sf-card p-6 md:p-10 space-y-4" aria-labelledby={`${uid}-h`} onSubmit={submit} noValidate>
+    <form
+      ref={formRef}
+      className="sf-card p-6 md:p-10 space-y-4"
+      aria-labelledby={`${uid}-h`}
+      onSubmit={(e) => void submit(e)}
+      noValidate
+    >
       <h2 id={`${uid}-h`} className="sf-display text-xl font-bold">
         {t('account.help.form')}
       </h2>
+      <RequiredNote />
       <div className="gap-4 sm:grid-cols-2 grid grid-cols-1">
-        <Field id={`${uid}-name`} label={t('account.yourName')}>
+        <Field id={`${uid}-name`} label={t('account.yourName')} error={fieldError('name')} required>
           <input
             id={`${uid}-name`}
             className={inputClass}
+            required
+            maxLength={80}
             autoComplete="name"
+            placeholder={t('checkout.field.namePlaceholder')}
             value={name}
             onChange={(e) => setName(e.target.value)}
-          />
-        </Field>
-        <Field id={`${uid}-email`} label={t('account.email')}>
-          <input
-            id={`${uid}-email`}
-            type="email"
-            className={inputClass}
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-        </Field>
-        <Field id={`${uid}-phone`} label={t('account.phoneOrWa')} hint={t('account.help.contactHint')}>
-          <input
-            id={`${uid}-phone`}
-            type="tel"
-            className={inputClass}
-            autoComplete="tel"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            {...describedBy(`${uid}-phone`, null, 'hint')}
+            {...describedBy(`${uid}-name`, fieldError('name'))}
           />
         </Field>
         {own.length > 0 && (
-          <Field id={`${uid}-order`} label={t('account.help.order')} hint={t('account.optional')}>
+          <Field id={`${uid}-order`} label={t('account.help.order')} optional>
             <select
               id={`${uid}-order`}
               className={inputClass}
@@ -260,33 +262,73 @@ function ComplaintForm() {
           </Field>
         )}
       </div>
-      <Field id={`${uid}-subject`} label={t('account.help.subject')}>
+      <fieldset className="space-y-3">
+        <legend className="text-sm font-semibold">{t('account.help.contactHint')}</legend>
+        <div className="gap-4 sm:grid-cols-2 grid grid-cols-1">
+          <Field id={`${uid}-email`} label={t('account.email')} error={fieldError('email')}>
+            <input
+              id={`${uid}-email`}
+              type="email"
+              inputMode="email"
+              className={inputClass}
+              autoComplete="email"
+              autoCapitalize="none"
+              spellCheck={false}
+              placeholder={t('checkout.field.emailPlaceholder')}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              {...describedBy(`${uid}-email`, fieldError('email'))}
+            />
+          </Field>
+          <Field id={`${uid}-phone`} label={t('account.phoneOrWa')} error={fieldError('phone')}>
+            <input
+              id={`${uid}-phone`}
+              type="tel"
+              inputMode="tel"
+              className={inputClass}
+              autoComplete="tel"
+              placeholder="0812 3456 7890"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              onBlur={(e) => setPhone(formatPhone(e.target.value))}
+              {...describedBy(`${uid}-phone`, fieldError('phone'))}
+            />
+          </Field>
+        </div>
+      </fieldset>
+      <Field id={`${uid}-subject`} label={t('account.help.subject')} error={fieldError('subject')} required>
         <input
           id={`${uid}-subject`}
           className={inputClass}
+          required
           maxLength={120}
+          placeholder={t('account.help.subjectPlaceholder')}
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
+          {...describedBy(`${uid}-subject`, fieldError('subject'))}
         />
       </Field>
-      <Field id={`${uid}-message`} label={t('account.help.what')} hint={t('account.help.whatHint')}>
+      <Field
+        id={`${uid}-message`}
+        label={t('account.help.what')}
+        hint={t('account.help.whatHint')}
+        error={fieldError('message')}
+        required
+      >
         <textarea
           id={`${uid}-message`}
           rows={5}
+          required
           maxLength={2000}
           className={`${inputClass} py-3 h-auto`}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          {...describedBy(`${uid}-message`, null, 'hint')}
+          {...describedBy(`${uid}-message`, fieldError('message'), 'hint')}
         />
       </Field>
-      {error && (
-        <p className="text-sm text-danger" role="alert">
-          {error}
-        </p>
-      )}
+      {error && <FormAlert>{error}</FormAlert>}
       <div className="flex justify-end">
-        <Button type="submit" size="lg" disabled={busy}>
+        <Button type="submit" size="lg" disabled={busy} className="sm:w-auto w-full">
           {busy ? t('account.help.sending') : t('account.help.submit')}
         </Button>
       </div>

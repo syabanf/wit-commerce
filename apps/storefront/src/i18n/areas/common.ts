@@ -1,6 +1,9 @@
 // Text shared across the store: formatting helpers, the language switch and generic words.
 export const en = {
   'common.language': 'Language',
+  'common.optional': 'optional',
+  'common.requiredNote': 'Required',
+  'common.fixErrors': 'Check the marked fields below.',
   'format.eta.sameDay': 'Same day',
   'format.eta.oneDay': '1 day',
   'format.eta.days': '{days} days',
@@ -29,6 +32,9 @@ export const en = {
 
 export const id: Record<keyof typeof en, string> = {
   'common.language': 'Bahasa',
+  'common.optional': 'opsional',
+  'common.requiredNote': 'Wajib diisi',
+  'common.fixErrors': 'Periksa kolom yang ditandai di bawah.',
   'format.eta.sameDay': 'Hari yang sama',
   'format.eta.oneDay': '1 hari',
   'format.eta.days': '{days} hari',

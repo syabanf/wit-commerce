@@ -3,7 +3,10 @@ import { Package } from 'lucide-react'
 import { Turnstile } from '@rc/ui'
 import { type ChangeEvent, type FormEvent, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
+import { RequiredNote, useErrorFocus } from '../components/form'
 import { Button, ButtonLink, EmptyState, Field, describedBy, inputClass } from '../components/ui'
+import { EMAIL_PATTERN } from '../lib/checkout'
+import { formatPhone, phoneOk } from '../lib/fields'
 import { HTTP, api } from '../lib/api'
 import { paths } from '../lib/paths'
 import { useTitle } from '../lib/useTitle'
@@ -70,12 +73,16 @@ export function AccountPage() {
         {!HTTP && joining && <p className="text-[color:var(--sf-muted)]">{t('account.demo.firstOrder')}</p>}
         {!HTTP && (
           <form onSubmit={submit} noValidate className="sf-card space-y-4 p-6">
-            <Field id={id} label={t('account.email')} error={error} hint={t('account.demo.emailHint')}>
+            <Field id={id} label={t('account.email')} error={error} hint={t('account.demo.emailHint')} required>
               <input
                 id={id}
                 type="email"
                 inputMode="email"
                 autoComplete="email"
+                autoCapitalize="none"
+                spellCheck={false}
+                required
+                placeholder={t('checkout.field.emailPlaceholder')}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className={inputClass}
@@ -204,8 +211,17 @@ function AccountForm({ joining }: { joining: boolean }) {
   const [form, setForm] = useState({ name: '', email: '', phone: '', password: '' })
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const [tried, setTried] = useState(false)
+  const [formRef, focusFirstError] = useErrorFocus<HTMLFormElement>()
   const set = (key: keyof typeof form) => (e: ChangeEvent<HTMLInputElement>) =>
     setForm((f) => ({ ...f, [key]: e.target.value }))
+  const problems = {
+    name: creating && !form.name.trim() ? t('account.form.error.name') : null,
+    email: !EMAIL_PATTERN.test(form.email.trim()) ? t('account.form.error.email') : null,
+    phone: creating && form.phone.trim() && !phoneOk(form.phone) ? t('checkout.error.phone') : null,
+    password: !form.password ? t('account.form.error.password') : null,
+  }
+  const errors = tried ? problems : { name: null, email: null, phone: null, password: null }
   const [siteKey, setSiteKey] = useState('')
   const [captchaToken, setCaptchaToken] = useState('')
   // A token works once, so a refused registration renders a fresh widget.
@@ -224,8 +240,11 @@ function AccountForm({ joining }: { joining: boolean }) {
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
-    if ((creating && !form.name.trim()) || !form.email.trim() || !form.password) {
-      setError(creating ? t('account.form.missingJoin') : t('account.form.missing'))
+    if (busy) return
+    setTried(true)
+    if (Object.values(problems).some(Boolean)) {
+      setError(null)
+      focusFirstError()
       return
     }
     if (needsCaptcha && !captchaToken) {
@@ -250,56 +269,70 @@ function AccountForm({ joining }: { joining: boolean }) {
       <h1 className="sf-display text-3xl font-bold">
         {creating ? t('account.join', { store: tenant.name }) : t('account.signIn')}
       </h1>
-      <form onSubmit={(e) => void submit(e)} noValidate className="sf-card space-y-4 p-6">
+      <form ref={formRef} onSubmit={(e) => void submit(e)} noValidate className="sf-card space-y-4 p-6">
+        <RequiredNote />
         {creating && (
-          <Field id={`${id}-name`} label={t('account.form.name')}>
+          <Field id={`${id}-name`} label={t('account.form.name')} error={errors.name} required>
             <input
               id={`${id}-name`}
+              required
               autoComplete="name"
+              placeholder={t('checkout.field.namePlaceholder')}
               value={form.name}
               onChange={set('name')}
               className={inputClass}
+              {...describedBy(`${id}-name`, errors.name)}
             />
           </Field>
         )}
-        <Field id={`${id}-email`} label={t('account.email')}>
+        <Field id={`${id}-email`} label={t('account.email')} error={errors.email} required>
           <input
             id={`${id}-email`}
             type="email"
             inputMode="email"
+            required
             autoComplete={creating ? 'email' : 'username'}
+            autoCapitalize="none"
+            spellCheck={false}
+            placeholder={t('checkout.field.emailPlaceholder')}
             value={form.email}
             onChange={set('email')}
             className={inputClass}
+            {...describedBy(`${id}-email`, errors.email)}
           />
         </Field>
         {creating && (
-          <Field id={`${id}-phone`} label={t('account.form.phone')}>
+          <Field id={`${id}-phone`} label={t('account.form.phone')} error={errors.phone} optional>
             <input
               id={`${id}-phone`}
               type="tel"
               inputMode="tel"
               autoComplete="tel"
+              placeholder="0812 3456 7890"
               value={form.phone}
               onChange={set('phone')}
+              onBlur={(e) => setForm((f) => ({ ...f, phone: formatPhone(e.target.value) }))}
               className={inputClass}
+              {...describedBy(`${id}-phone`, errors.phone)}
             />
           </Field>
         )}
         <Field
           id={`${id}-password`}
           label={t('account.form.password')}
-          error={error}
+          error={errors.password ?? error}
           hint={creating ? t('account.form.passwordHint') : undefined}
+          required
         >
           <input
             id={`${id}-password`}
             type="password"
+            required
             autoComplete={creating ? 'new-password' : 'current-password'}
             value={form.password}
             onChange={set('password')}
             className={inputClass}
-            {...describedBy(`${id}-password`, error, 'hint')}
+            {...describedBy(`${id}-password`, errors.password ?? error, 'hint')}
           />
         </Field>
         {needsCaptcha && <Turnstile key={captchaRound} siteKey={siteKey} onToken={setCaptchaToken} />}
@@ -356,10 +389,11 @@ function PasswordCard() {
         <p className="text-sm text-[color:var(--sf-muted)]">{t('account.password.setIntro')}</p>
       )}
       {hasPassword && (
-        <Field id={`${id}-current`} label={t('account.password.current')}>
+        <Field id={`${id}-current`} label={t('account.password.current')} required>
           <input
             id={`${id}-current`}
             type="password"
+            required
             autoComplete="current-password"
             value={current}
             onChange={(e) => setCurrent(e.target.value)}
@@ -372,10 +406,12 @@ function PasswordCard() {
         label={t('account.password.new')}
         error={error}
         hint={t('account.form.passwordHint')}
+        required
       >
         <input
           id={`${id}-new`}
           type="password"
+          required
           autoComplete="new-password"
           value={next}
           onChange={(e) => setNext(e.target.value)}
@@ -455,10 +491,11 @@ function ResetForm({ token }: { token: string }) {
     <div className="max-w-md space-y-6 md:pt-12 mx-auto">
       <h1 className="sf-display text-3xl font-bold">{t('account.reset.title')}</h1>
       <form onSubmit={(e) => void submit(e)} noValidate className="sf-card space-y-4 p-6">
-        <Field id={id} label={t('account.password.new')} error={error} hint={t('account.form.passwordHint')}>
+        <Field id={id} label={t('account.password.new')} error={error} hint={t('account.form.passwordHint')} required>
           <input
             id={id}
             type="password"
+            required
             autoComplete="new-password"
             value={next}
             onChange={(e) => setNext(e.target.value)}

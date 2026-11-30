@@ -1,7 +1,9 @@
 import { awaitsPayment, fmtIdr, paymentConfirmationBlocker } from '@rc/fixtures'
 import type { Order } from '@rc/types'
 import { useId, useState } from 'react'
+import { FormAlert, RequiredNote, useErrorFocus } from '../components/form'
 import { Button, Field, Pill, describedBy, inputClass } from '../components/ui'
+import { paymentFieldErrors, paymentOrderProblem } from '../lib/fields'
 import { t } from '../i18n'
 import { problemText, refusalText } from '../i18n/refusals'
 import { fmtDate } from '../i18n/format'
@@ -40,6 +42,8 @@ export function OrderPayment({ order }: { order: Order }) {
   const [uploading, setUploading] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [tried, setTried] = useState(false)
+  const [formRef, focusFirstError] = useErrorFocus<HTMLFormElement>()
 
   if (order.cancelRefund) {
     const done = order.cancelRefund.status === 'succeeded'
@@ -66,10 +70,21 @@ export function OrderPayment({ order }: { order: Order }) {
     transferredAt: time,
     ...(proofUrl && { proofUrl }),
   }
+  // The shared rule's sentence under each field once the shopper has pressed Send.
+  const errors = tried ? paymentFieldErrors(order, input) : {}
+  const fieldError = (key: keyof typeof errors) => {
+    const why = errors[key]
+    return why ? refusalText(why) : null
+  }
   const submit = async () => {
+    if (busy) return
+    setTried(true)
     const refusal = paymentConfirmationBlocker(order, input)
     if (refusal) {
-      setError(refusalText(refusal))
+      // A refusal about the order itself has no field to sit under.
+      const orderProblem = paymentOrderProblem(order)
+      setError(orderProblem ? refusalText(orderProblem) : '')
+      if (!orderProblem) focusFirstError()
       return
     }
     setBusy(true)
@@ -118,6 +133,7 @@ export function OrderPayment({ order }: { order: Order }) {
       </p>
       {open && (
         <form
+          ref={formRef}
           className="gap-4 sm:grid-cols-2 grid grid-cols-1"
           noValidate
           onSubmit={(e) => {
@@ -125,42 +141,72 @@ export function OrderPayment({ order }: { order: Order }) {
             void submit()
           }}
         >
-          <Field id={`${uid}-amount`} label={t('payment.amount')}>
-            <input
-              id={`${uid}-amount`}
-              className={inputClass}
-              inputMode="numeric"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value.replace(/[^\d]/g, ''))}
-            />
+          <RequiredNote className="sm:col-span-2" />
+          <Field
+            id={`${uid}-amount`}
+            label={t('payment.amount')}
+            hint={t('payment.amountHint')}
+            error={fieldError('amount')}
+            required
+          >
+            <div className="relative">
+              <span
+                aria-hidden="true"
+                className="left-4 text-sm font-semibold pointer-events-none absolute top-1/2 -translate-y-1/2 text-[color:var(--sf-muted)]"
+              >
+                Rp
+              </span>
+              <input
+                id={`${uid}-amount`}
+                className={`${inputClass} pl-11 tabular-nums`}
+                required
+                inputMode="numeric"
+                autoComplete="off"
+                value={amount}
+                onChange={(e) => setAmount(e.target.value.replace(/[^\d]/g, ''))}
+                {...describedBy(`${uid}-amount`, fieldError('amount'), 'hint')}
+              />
+            </div>
           </Field>
-          <Field id={`${uid}-channel`} label={t('payment.channel')} hint={t('payment.channelHint')}>
+          <Field
+            id={`${uid}-channel`}
+            label={t('payment.channel')}
+            hint={t('payment.channelHint')}
+            error={fieldError('channel')}
+            required
+          >
             <input
               id={`${uid}-channel`}
               className={inputClass}
+              required
               maxLength={60}
               value={channel}
               onChange={(e) => setChannel(e.target.value)}
-              {...describedBy(`${uid}-channel`, null, t('payment.channelHint'))}
+              {...describedBy(`${uid}-channel`, fieldError('channel'), 'hint')}
             />
           </Field>
-          <Field id={`${uid}-sender`} label={t('payment.sender')}>
+          <Field id={`${uid}-sender`} label={t('payment.sender')} error={fieldError('senderName')} required>
             <input
               id={`${uid}-sender`}
               className={inputClass}
+              required
               maxLength={120}
               autoComplete="name"
+              placeholder={t('payment.senderPlaceholder')}
               value={sender}
               onChange={(e) => setSender(e.target.value)}
+              {...describedBy(`${uid}-sender`, fieldError('senderName'))}
             />
           </Field>
-          <Field id={`${uid}-time`} label={t('payment.time')}>
+          <Field id={`${uid}-time`} label={t('payment.time')} error={fieldError('transferredAt')} required>
             <input
               id={`${uid}-time`}
               type="datetime-local"
               className={inputClass}
+              required
               value={time}
               onChange={(e) => setTime(e.target.value)}
+              {...describedBy(`${uid}-time`, fieldError('transferredAt'))}
             />
           </Field>
           {HTTP && (
@@ -174,22 +220,19 @@ export function OrderPayment({ order }: { order: Order }) {
                 id={`${uid}-proof`}
                 type="file"
                 accept="image/png,image/jpeg,image/webp"
-                className="text-sm w-full"
+                className="min-h-11 text-sm w-full"
                 onChange={(e) => void upload(e.target.files?.[0])}
+                {...describedBy(`${uid}-proof`, null, 'hint')}
               />
             </Field>
           )}
-          {error && (
-            <p className="text-sm text-danger sm:col-span-2" role="alert">
-              {error}
-            </p>
-          )}
-          <div className="gap-2 sm:col-span-2 flex flex-wrap">
-            <Button type="submit" disabled={busy || uploading}>
-              {t('payment.send')}
-            </Button>
+          {error && <FormAlert className="sm:col-span-2">{error}</FormAlert>}
+          <div className="gap-2 sm:col-span-2 sm:flex-row sm:justify-end flex flex-col-reverse">
             <Button variant="outline" onClick={() => setOpen(false)}>
               {t('payment.cancel')}
+            </Button>
+            <Button type="submit" disabled={busy || uploading}>
+              {t('payment.send')}
             </Button>
           </div>
         </form>

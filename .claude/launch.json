@@ -113,6 +113,21 @@
       "env": {
         "VITE_STORE_ROOT_DOMAIN": "localhost:5375"
       }
+    },
+    {
+      "name": "admin-preview",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@rc/admin",
+        "exec",
+        "vite",
+        "preview",
+        "--port",
+        "5393",
+        "--strictPort"
+      ],
+      "port": 5393
     }
   ]
 }

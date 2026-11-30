@@ -19,21 +19,7 @@ import { etaLabel } from '../i18n/format'
 /** No payment provider takes money yet; shoppers must not read "Paid" as a real charge. */
 export const demoPaymentNote = () => t('checkout.demoPaymentNote')
 
-export const CITIES = [
-  'Jakarta',
-  'Bekasi',
-  'Tangerang',
-  'Depok',
-  'Bogor',
-  'Bandung',
-  'Semarang',
-  'Yogyakarta',
-  'Surabaya',
-  'Malang',
-  'Denpasar',
-  'Medan',
-  'Makassar',
-] as const
+export { CITIES } from './fields'
 
 export interface CourierOption {
   id: Courier

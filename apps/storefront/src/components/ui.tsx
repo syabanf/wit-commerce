@@ -1,5 +1,5 @@
 import { cn } from '@rc/ui'
-import { Minus, Plus } from 'lucide-react'
+import { CircleAlert, Minus, Plus } from 'lucide-react'
 import type { ButtonHTMLAttributes, ComponentProps, ReactNode } from 'react'
 import { Link } from 'react-router'
 import { t } from '../i18n'
@@ -105,6 +105,8 @@ export function Field({
   label,
   hint,
   error,
+  required,
+  optional,
   children,
   className,
 }: {
@@ -112,6 +114,10 @@ export function Field({
   label: string
   hint?: string
   error?: string | null
+  /** Marks the label with an asterisk; the control itself carries `required` for screen readers. */
+  required?: boolean
+  /** Adds "(optional)" after the label. */
+  optional?: boolean
   children: ReactNode
   className?: string
 }) {
@@ -119,11 +125,20 @@ export function Field({
     <div className={cn('min-w-0', className)}>
       <label htmlFor={id} className="mb-1.5 text-sm font-semibold block">
         {label}
+        {required && (
+          <span aria-hidden="true" className="ml-0.5 text-danger">
+            *
+          </span>
+        )}
+        {optional && (
+          <span className="ml-1 font-normal text-[color:var(--sf-muted)]">({t('common.optional')})</span>
+        )}
       </label>
       {children}
       {error ? (
-        <p id={`${id}-error`} className="mt-1.5 text-sm text-danger">
-          {error}
+        <p id={`${id}-error`} className="mt-1.5 gap-1.5 text-sm flex items-start text-danger">
+          <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          <span>{error}</span>
         </p>
       ) : hint ? (
         <p id={`${id}-hint`} className="mt-1.5 text-xs text-[color:var(--sf-muted)]">

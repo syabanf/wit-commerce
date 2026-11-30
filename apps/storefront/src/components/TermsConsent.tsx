@@ -13,19 +13,27 @@ export const termsRequired = () => t('checkout.terms.required')
 export function TermsConsent({
   checked,
   onChange,
+  id,
+  error,
 }: {
   checked: boolean
   onChange: (checked: boolean) => void
+  /** With `error`, the sentence under the box that says why the order waits. */
+  id?: string
+  error?: string | null
 }) {
   const { store } = useShop()
-  return (
+  const label = (
     <label className="gap-3 text-sm flex items-start">
       <input
+        id={id}
         type="checkbox"
         required
         className="size-5 mt-0.5 shrink-0 accent-[var(--sf-primary)]"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error && id ? `${id}-error` : undefined}
       />
       <span>
         {tx('checkout.terms.agree', {
@@ -47,6 +55,15 @@ export function TermsConsent({
         })}
       </span>
     </label>
+  )
+  if (!error) return label
+  return (
+    <div>
+      {label}
+      <p id={id && `${id}-error`} className="mt-1.5 pl-8 text-sm text-danger">
+        {error}
+      </p>
+    </div>
   )
 }
 

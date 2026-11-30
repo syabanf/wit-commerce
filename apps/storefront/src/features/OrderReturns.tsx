@@ -12,7 +12,8 @@ import {
 import type { Order, OrderReturn, ReturnReason, ReturnStatus } from '@rc/types'
 import { RETURN_REASON_LABEL } from '@rc/types'
 import { useId, useState } from 'react'
-import { Button, Field, Pill, inputClass } from '../components/ui'
+import { FormAlert, useErrorFocus } from '../components/form'
+import { Button, Field, Pill, describedBy, inputClass } from '../components/ui'
 import { type MessageKey, t } from '../i18n'
 import { problemText, refusalText } from '../i18n/refusals'
 import { fmtDate, fmtDateTime } from '../i18n/format'
@@ -63,6 +64,8 @@ export function OrderReturns({ order }: { order: Order }) {
   const [note, setNote] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [tried, setTried] = useState(false)
+  const [formRef, focusFirstError] = useErrorFocus<HTMLFormElement>()
   const windowDays = returnWindowDays(tenant)
   const mine = customer?.id === order.customerId
   const delivered = order.status === 'delivered' || order.status === 'completed'
@@ -76,15 +79,23 @@ export function OrderReturns({ order }: { order: Order }) {
     .map(([variantId, n]) => ({ variantId, qty: n, reason }))
   const canAsk = mine && delivered && nowMs() <= deadline && [...left.values()].some((n) => n > 0)
   const choiceOpen = choiceDeadline !== null && nowMs() <= choiceDeadline
-  const refusal = items.length
-    ? returnRequestBlocker(order, own, items, 'shopper', nowMs(), windowDays, closedDays)
-    : null
-  const blocker = refusal && refusalText(refusal)
+  const refusal = returnRequestBlocker(order, own, items, 'shopper', nowMs(), windowDays, closedDays)
+  // Nothing picked is the shopper's next step, so it waits for the first press; any other refusal shows at once.
+  const noItems = !items.length
+  const itemsError = tried && noItems ? t('account.returns.block.none') : null
+  const blocker = refusal && !noItems ? refusalText(refusal) : null
 
   if (!own.length && !canAsk) return null
   const lines = order.lines.filter((l, i, all) => all.findIndex((x) => x.variantId === l.variantId) === i)
 
   const submit = async () => {
+    if (busy) return
+    setTried(true)
+    if (noItems) {
+      focusFirstError()
+      return
+    }
+    if (refusal) return
     setBusy(true)
     setError('')
     try {
@@ -149,12 +160,30 @@ export function OrderReturns({ order }: { order: Order }) {
       ))}
       {open && (
         <form
+          ref={formRef}
           className="space-y-4"
+          noValidate
           onSubmit={(e) => {
             e.preventDefault()
             void submit()
           }}
         >
+          <fieldset
+            className="space-y-4"
+            data-invalid={itemsError ? true : undefined}
+            aria-describedby={itemsError ? `${uid}-items-error` : undefined}
+          >
+            <legend className="mb-1 text-sm font-semibold">
+              {t('account.returns.items')}
+              <span aria-hidden="true" className="ml-0.5 text-danger">
+                *
+              </span>
+            </legend>
+            {itemsError && (
+              <p id={`${uid}-items-error`} className="text-sm text-danger">
+                {itemsError}
+              </p>
+            )}
           {lines.map((l) => {
             const product = catalog.productMap.get(l.productId)
             const variant = product?.variants.find((v) => v.id === l.variantId)
@@ -171,6 +200,8 @@ export function OrderReturns({ order }: { order: Order }) {
                   className={inputClass}
                   disabled={!can}
                   value={qty[l.variantId] ?? 0}
+                  {...describedBy(`${uid}-${l.variantId}`, null, 'hint')}
+                  aria-invalid={itemsError && can ? true : undefined}
                   onChange={(e) => setQty((q) => ({ ...q, [l.variantId]: Number(e.target.value) }))}
                 >
                   {Array.from({ length: can + 1 }, (_, n) => (
@@ -182,7 +213,8 @@ export function OrderReturns({ order }: { order: Order }) {
               </Field>
             )
           })}
-          <Field id={`${uid}-reason`} label={t('account.returns.why')}>
+          </fieldset>
+          <Field id={`${uid}-reason`} label={t('account.returns.why')} required>
             <select
               id={`${uid}-reason`}
               className={inputClass}
@@ -196,10 +228,11 @@ export function OrderReturns({ order }: { order: Order }) {
               ))}
             </select>
           </Field>
-          <Field id={`${uid}-note`} label={t('account.returns.storeNote')} hint={t('account.optional')}>
+          <Field id={`${uid}-note`} label={t('account.returns.storeNote')} optional>
             <textarea
               id={`${uid}-note`}
               rows={3}
+              maxLength={500}
               className={`${inputClass} py-3 h-auto`}
               value={note}
               onChange={(e) => setNote(e.target.value)}
@@ -210,16 +243,12 @@ export function OrderReturns({ order }: { order: Order }) {
               ? t('account.returns.brandPays')
               : t('account.returns.youPay')}
           </p>
-          {(error || blocker) && (
-            <p className="text-sm text-danger" role="alert">
-              {error || blocker}
-            </p>
-          )}
-          <div className="gap-2 flex flex-wrap justify-end">
-            <Button variant="ghost" onClick={() => setOpen(false)}>
+          {(error || blocker) && <FormAlert>{error || blocker}</FormAlert>}
+          <div className="gap-2 sm:flex-row sm:justify-end flex flex-col-reverse">
+            <Button variant="outline" onClick={() => setOpen(false)}>
               {t('account.cancel')}
             </Button>
-            <Button type="submit" disabled={!items.length || !!blocker || busy}>
+            <Button type="submit" disabled={!!blocker || busy}>
               {busy ? t('account.returns.sending') : t('account.sendRequest')}
             </Button>
           </div>

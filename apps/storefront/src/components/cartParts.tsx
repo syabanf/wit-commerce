@@ -116,7 +116,10 @@ export function VoucherForm({ view, className }: { view: CartView; className?: s
         <Ticket className="size-4" aria-hidden="true" /> {t('checkout.voucher.label')}
       </label>
       {applied ? (
-        <div className="gap-2 px-4 py-2 flex items-center justify-between rounded-[var(--sf-tile-radius)] border border-dashed border-[color:var(--sf-primary)]">
+        <div
+          role="status"
+          className="gap-2 px-4 py-2 flex items-center justify-between rounded-[var(--sf-tile-radius)] border border-dashed border-[color:var(--sf-primary)]"
+        >
           <p className="text-sm">
             {tx('checkout.voucher.applied', { code: <strong key="code" className="tracking-wide">{voucher.code}</strong> })}
           </p>
@@ -133,6 +136,8 @@ export function VoucherForm({ view, className }: { view: CartView; className?: s
               onChange={(e) => voucher.setInput(e.target.value)}
               placeholder="WELCOME10"
               autoCapitalize="characters"
+              autoComplete="off"
+              spellCheck={false}
               className={cn(inputClass, 'uppercase')}
               {...describedBy(id, voucher.error)}
             />
@@ -141,7 +146,7 @@ export function VoucherForm({ view, className }: { view: CartView; className?: s
             </Button>
           </div>
           {voucher.error && (
-            <p id={`${id}-error`} className="mt-1.5 text-sm text-danger">
+            <p id={`${id}-error`} role="alert" className="mt-1.5 text-sm text-danger">
               {voucher.error}
             </p>
           )}
