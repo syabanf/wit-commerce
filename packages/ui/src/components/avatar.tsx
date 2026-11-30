@@ -1,5 +1,5 @@
 import { cn } from '../lib/cn'
-import { AVATAR_PALETTE } from '../lib/palette'
+import { AVATAR_PAIRS } from '../lib/palette'
 
 const sizes = {
   xs: 'size-6 text-[0.5625rem]',
@@ -11,10 +11,18 @@ const sizes = {
 
 type AvatarSize = keyof typeof sizes
 
-function colorFor(name: string): string {
+/**
+ * The pop pair for a person. A stored colour from the WIT pop set is kept; any other stored colour
+ * (older seeds used a muted olive, teal and purple set) maps to a pop pair by its own value, so the
+ * same person keeps the same avatar everywhere.
+ */
+function pairFor(name: string, color?: string): { fill: string; text: string } {
+  const stored = color?.toLowerCase()
+  const own = AVATAR_PAIRS.find((pair) => pair.fill === stored)
+  if (own) return own
   let hash = 0
-  for (const char of name) hash = (hash * 31 + (char.codePointAt(0) ?? 0)) >>> 0
-  return AVATAR_PALETTE[hash % AVATAR_PALETTE.length]!
+  for (const char of stored ?? name) hash = (hash * 31 + (char.codePointAt(0) ?? 0)) >>> 0
+  return AVATAR_PAIRS[hash % AVATAR_PAIRS.length]!
 }
 
 function initialsOf(name: string): string {
@@ -36,14 +44,15 @@ export type AvatarProps = {
 }
 
 export function Avatar({ name, color, size = 'md', ring = false, className }: AvatarProps) {
+  const pair = pairFor(name, color)
   return (
     <span
       role="img"
       aria-label={name}
       title={name}
-      style={{ backgroundColor: color ?? colorFor(name) }}
+      style={{ backgroundColor: pair.fill, color: pair.text }}
       className={cn(
-        'font-semibold text-white inline-flex shrink-0 items-center justify-center rounded-full leading-none select-none',
+        'font-semibold inline-flex shrink-0 items-center justify-center rounded-full leading-none select-none',
         sizes[size],
         ring && 'shadow-card ring-4 ring-card',
         className,

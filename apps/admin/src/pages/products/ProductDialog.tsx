@@ -11,8 +11,9 @@ import {
   DialogTitle,
   FormField,
   Input,
+  MoneyInput,
   NativeSelect,
-  Switch,
+  SwitchField,
   Textarea,
   toast,
 } from '@rc/ui'
@@ -82,7 +83,6 @@ const TYPE_OPTIONS = (Object.keys(PRODUCT_TYPE_LABEL) as ProductType[]).map((t) 
 }))
 
 const money = (value: number | null) => (value ? String(value) : '')
-const digitsOnly = (value: string) => value.replace(/[^\d]/g, '')
 const toAmount = (value: string) => Number(value) || 0
 
 function toDraft(product: Product | null): Draft {
@@ -305,79 +305,61 @@ function ProductForm({
           />
         </FormField>
 
-        <label className="gap-3 rounded-2xl px-4 py-3 sm:col-span-2 flex items-center justify-between bg-surface">
-          <span>
-            <span className="text-sm font-medium block">Talk to sales</span>
-            <span className="text-xs block text-muted">
-              Customers ask for a quote instead of adding it to the cart. The price becomes optional.
-            </span>
-          </span>
-          <Switch
-            checked={draft.assisted}
-            onCheckedChange={(assisted) => set({ assisted })}
-            aria-label="Talk to sales"
-          />
-        </label>
+        <SwitchField
+          className="sm:col-span-2"
+          label="Talk to sales"
+          description="Customers ask for a quote instead of adding it to the cart. The price becomes optional."
+          checked={draft.assisted}
+          onCheckedChange={(assisted) => set({ assisted })}
+        />
 
         <FormField
-          label="Price (Rp)"
+          label="Price"
           required={!draft.assisted}
           htmlFor="product-price"
           error={show(errors.price)}
           hint={draft.assisted ? 'Optional. Shown to sales as a guide.' : undefined}
         >
-          <Input
+          <MoneyInput
             id="product-price"
             variant="soft"
-            inputMode="numeric"
-            inputClassName="tabular-nums"
             value={draft.price}
-            placeholder="2499000"
-            onChange={(e) => set({ price: digitsOnly(e.target.value) })}
+            placeholder="2.499.000"
+            onValueChange={(price) => set({ price })}
           />
         </FormField>
         <FormField
-          label="Compare-at price (Rp)"
+          label="Compare-at price"
           htmlFor="product-compare"
           hint="Shown struck through beside the price."
           error={show(errors.compareAt)}
         >
-          <Input
+          <MoneyInput
             id="product-compare"
             variant="soft"
-            inputMode="numeric"
-            inputClassName="tabular-nums"
             value={draft.compareAt}
-            onChange={(e) => set({ compareAt: digitsOnly(e.target.value) })}
+            onValueChange={(compareAt) => set({ compareAt })}
           />
         </FormField>
         <FormField
-          label="Member price (Rp)"
+          label="Member price"
           htmlFor="product-member"
           hint="Signed-in members pay this."
           error={show(errors.memberPrice)}
         >
-          <Input
+          <MoneyInput
             id="product-member"
             variant="soft"
-            inputMode="numeric"
-            inputClassName="tabular-nums"
             value={draft.memberPrice}
-            onChange={(e) => set({ memberPrice: digitsOnly(e.target.value) })}
+            onValueChange={(memberPrice) => set({ memberPrice })}
           />
         </FormField>
-        <FormField
-          label="Cost (Rp)"
-          htmlFor="product-cost"
-          hint="Your cost per unit. Only your team sees it."
-        >
-          <Input
+        <FormField label="Cost" htmlFor="product-cost" hint="Your cost per unit. Only your team sees it.">
+          <MoneyInput
             id="product-cost"
             variant="soft"
-            inputMode="numeric"
-            inputClassName="tabular-nums"
             value={draft.cost}
-            onChange={(e) => set({ cost: digitsOnly(e.target.value) })}
+            onValueChange={(cost) => set({ cost })}
           />
         </FormField>
 
@@ -455,7 +437,7 @@ function ProductForm({
       </section>
 
       <DialogFooter>
-        <Button type="button" variant="outline" onClick={() => onDone(null)}>
+        <Button type="button" variant="ghost" onClick={() => onDone(null)}>
           Cancel
         </Button>
         <Button type="submit">{editing ? 'Save changes' : 'Create product'}</Button>

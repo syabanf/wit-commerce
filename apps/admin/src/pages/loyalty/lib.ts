@@ -1,20 +1,21 @@
 import { fmtIdrShort } from '@rc/fixtures'
 import type { LoyaltyConfig, LoyaltyTier } from '@rc/types'
+import { BRAND } from '../../lib/brand'
 
 /** Fill classes for tier bars and legends, lowest tier lightest. */
 export const TIER_FILL: Record<LoyaltyTier, string> = {
   member: 'bg-chart-muted',
   silver: 'bg-silver',
-  gold: 'bg-warning',
+  gold: 'bg-info',
   platinum: 'bg-ink',
 }
 
-/** The same tier colours for SVG charts, as theme variables. */
+/** The same tier colours for SVG charts, from the BRAND mirror. */
 export const TIER_COLOR: Record<LoyaltyTier, string> = {
-  member: 'var(--color-chart-muted)',
-  silver: 'var(--color-silver)',
-  gold: 'var(--color-warning)',
-  platinum: 'var(--color-ink)',
+  member: BRAND.chartMuted,
+  silver: BRAND.silver,
+  gold: BRAND.info,
+  platinum: BRAND.ink,
 }
 
 /** Lifetime spend a tier starts at. */

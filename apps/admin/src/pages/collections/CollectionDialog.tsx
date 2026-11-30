@@ -12,7 +12,7 @@ import {
   Input,
   MultiCombobox,
   SegmentedControl,
-  Switch,
+  SwitchField,
   Textarea,
 } from '@rc/ui'
 import { type FormEvent, useMemo, useState } from 'react'
@@ -249,16 +249,16 @@ function CollectionForm({
           )}
         </div>
 
-        <label className="gap-3 rounded-2xl p-3 sm:col-span-2 flex items-center justify-between bg-surface-2">
-          <span className="min-w-0">
-            <span className="text-sm font-medium block">Featured on the storefront</span>
-            <span className="text-xs block text-muted">Shown as a tile on the homepage.</span>
-          </span>
-          <Switch checked={featured} onCheckedChange={setFeatured} aria-label="Featured on the storefront" />
-        </label>
+        <SwitchField
+          className="sm:col-span-2"
+          label="Featured on the storefront"
+          description="Shown as a tile on the homepage."
+          checked={featured}
+          onCheckedChange={setFeatured}
+        />
       </div>
       <DialogFooter>
-        <Button type="button" variant="outline" onClick={() => onDone(null)}>
+        <Button type="button" variant="ghost" onClick={() => onDone(null)}>
           Cancel
         </Button>
         <Button type="submit">{editing ? 'Save collection' : 'Create collection'}</Button>

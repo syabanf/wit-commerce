@@ -8,13 +8,14 @@ import {
   CardHeader,
   CardTitle,
   Combobox,
+  FormField,
   EmptyState,
   Input,
   PageHeader,
   SegmentedControl,
   toast,
 } from '@rc/ui'
-import { Download } from 'lucide-react'
+import { Download, Search, X } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useAuth } from '../../auth/auth'
@@ -93,7 +94,10 @@ export function AuditLogPage() {
   const exportCsv = async () => {
     setExporting(true)
     try {
-      saveBlob(await api.audit.exportCsv(s.tenantId, filter, delimiter), `audit-log-${s.tenant.subdomain}.csv`)
+      saveBlob(
+        await api.audit.exportCsv(s.tenantId, filter, delimiter),
+        `audit-log-${s.tenant.subdomain}.csv`,
+      )
     } catch (err) {
       toast('The export did not download', { tone: 'danger', description: apiMessage(err) })
     } finally {
@@ -127,49 +131,76 @@ export function AuditLogPage() {
                 values. Networks are cut to their first three blocks.
               </CardDescription>
             </CardHeader>
-            <div className="gap-2 px-5 pb-4 sm:grid-cols-2 lg:grid-cols-3 grid grid-cols-1">
-              <UserPicker
-                aria-label="Filter by person"
-                placeholder="Anyone"
-                clearable
-                value={filter.actorId ?? null}
-                onChange={(actorId) => set({ actorId: actorId ?? undefined })}
-              />
-              <Input
-                aria-label="Filter by action"
-                placeholder="Action, like orders/ or products/save"
-                value={filter.action ?? ''}
-                onChange={(e) => set({ action: e.target.value.trim() || undefined })}
-              />
-              <Combobox
-                aria-label="Filter by record type"
-                placeholder="Any record type"
-                searchPlaceholder="Search record types"
-                clearable
-                items={COLLECTIONS}
-                getKey={(c) => c.id}
-                getLabel={(c) => c.id}
-                value={filter.collection ?? null}
-                onChange={(collection) => set({ collection: collection ?? undefined })}
-              />
-              <Input
-                aria-label="Record id"
-                placeholder="Record id, like prd-lr-101"
-                value={filter.entityId ?? ''}
-                onChange={(e) => set({ entityId: e.target.value.trim() || undefined })}
-              />
-              <Input
-                type="date"
-                aria-label="From date"
-                value={filter.from ?? ''}
-                onChange={(e) => set({ from: e.target.value || undefined })}
-              />
-              <Input
-                type="date"
-                aria-label="To date"
-                value={filter.to ?? ''}
-                onChange={(e) => set({ to: e.target.value || undefined })}
-              />
+            <div className="gap-4 px-5 pb-4 sm:grid-cols-2 lg:grid-cols-3 grid grid-cols-1">
+              <FormField label="Person" htmlFor="audit-actor">
+                <UserPicker
+                  id="audit-actor"
+                  placeholder="Anyone"
+                  clearable
+                  value={filter.actorId ?? null}
+                  onChange={(actorId) => set({ actorId: actorId ?? undefined })}
+                />
+              </FormField>
+              <FormField label="Action" htmlFor="audit-action" hint="Part of the action name.">
+                <Input
+                  id="audit-action"
+                  leftIcon={<Search />}
+                  placeholder="orders/ or products/save"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  value={filter.action ?? ''}
+                  onChange={(e) => set({ action: e.target.value.trim() || undefined })}
+                />
+              </FormField>
+              <FormField label="Record type" htmlFor="audit-collection">
+                <Combobox
+                  id="audit-collection"
+                  placeholder="Any record type"
+                  searchPlaceholder="Search record types"
+                  clearable
+                  items={COLLECTIONS}
+                  getKey={(c) => c.id}
+                  getLabel={(c) => c.id}
+                  value={filter.collection ?? null}
+                  onChange={(collection) => set({ collection: collection ?? undefined })}
+                />
+              </FormField>
+              <FormField label="Record id" htmlFor="audit-entity">
+                <Input
+                  id="audit-entity"
+                  placeholder="prd-lr-101"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  inputClassName="font-mono"
+                  value={filter.entityId ?? ''}
+                  onChange={(e) => set({ entityId: e.target.value.trim() || undefined })}
+                />
+              </FormField>
+              <FormField label="From" htmlFor="audit-from">
+                <Input
+                  id="audit-from"
+                  type="date"
+                  value={filter.from ?? ''}
+                  onChange={(e) => set({ from: e.target.value || undefined })}
+                />
+              </FormField>
+              <FormField label="To" htmlFor="audit-to">
+                <Input
+                  id="audit-to"
+                  type="date"
+                  min={filter.from}
+                  value={filter.to ?? ''}
+                  onChange={(e) => set({ to: e.target.value || undefined })}
+                />
+              </FormField>
+              {Object.values(filter).some(Boolean) && (
+                <div className="sm:col-span-2 lg:col-span-3 flex justify-end">
+                  <Button variant="ghost" size="sm" onClick={() => setFilter({})}>
+                    <X />
+                    Clear filters
+                  </Button>
+                </div>
+              )}
             </div>
             <div className="gap-2 px-5 pb-4 flex flex-wrap items-center justify-between">
               <SegmentedControl
@@ -243,16 +274,16 @@ function AuditRow({ entry: e }: { entry: AuditEntry }) {
             <p className="text-sm font-medium break-words">
               {e.action} · {e.entityCollection} {e.entityIds.join(', ')}
             </p>
-            <p className="text-xs text-muted break-words">
+            <p className="text-xs break-words text-muted">
               {actorLabel(e)}
               {e.actorRole && ` · ${e.actorRole}`} · {plural(e.changes.length, 'row')}
             </p>
           </div>
-          <time dateTime={e.at} className="text-xs text-muted shrink-0">
+          <time dateTime={e.at} className="text-xs shrink-0 text-muted">
             {fmtDateTime(e.at)}
           </time>
         </summary>
-        <div className="mt-3 gap-3 p-3 rounded-xl bg-surface grid grid-cols-1">
+        <div className="mt-3 gap-3 p-3 rounded-xl grid grid-cols-1 bg-surface">
           <AuditChanges entry={e} />
           <dl className="gap-x-6 gap-y-1 text-xs sm:grid-cols-[max-content_minmax(0,1fr)] grid grid-cols-1">
             <dt className="text-muted">Request</dt>

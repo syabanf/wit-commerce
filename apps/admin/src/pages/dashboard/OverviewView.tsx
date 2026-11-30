@@ -46,6 +46,7 @@ import { Link } from 'react-router'
 import { ORDER_STATUS_TONE, OrderStatusBadge } from '../../components/badges'
 import { paths } from '../../components/links'
 import { HTTP } from '../../lib/api'
+import { SERIES } from '../../lib/brand'
 import { toRow } from '../../state/orderRow'
 import type { Scoped } from '../../state/scoped'
 import { useOrderQuery } from '../../state/useOrderQuery'
@@ -53,21 +54,13 @@ import { type Queue, isLate, toFulfil } from './lib'
 import { windowStart } from '../analytics/lib'
 
 const OVERVIEW: OrderStatus[] = ['new', 'paid', 'processing', 'packed', 'shipped', 'delivered']
-const CHANNEL_COLOR: Record<Channel, string> = {
-  web: 'var(--color-ink)',
-  personal_store: 'var(--color-accent)',
-  whatsapp: 'var(--color-info)',
-  marketplace: 'var(--color-warning)',
-  pos: 'var(--color-chart-muted)',
-  agent: 'var(--color-success)',
-}
-const CHANNEL_DOT: Record<Channel, string> = {
-  web: 'bg-ink',
-  personal_store: 'bg-accent',
-  whatsapp: 'bg-info',
-  marketplace: 'bg-warning',
-  pos: 'bg-chart-muted',
-  agent: 'bg-success',
+const CHANNEL_SERIES: Record<Channel, (typeof SERIES)[number]> = {
+  web: SERIES[0],
+  personal_store: SERIES[1],
+  whatsapp: SERIES[2],
+  marketplace: SERIES[3],
+  agent: SERIES[4],
+  pos: SERIES[5],
 }
 
 export function OverviewView({ s, now, queues }: { s: Scoped; now: number; queues: Queue[] }) {
@@ -383,7 +376,7 @@ export function OverviewView({ s, now, queues }: { s: Scoped; now: number; queue
                   key: c,
                   label: CHANNEL_LABEL[c],
                   value: data.mix[c],
-                  color: CHANNEL_COLOR[c],
+                  color: CHANNEL_SERIES[c].color,
                 }))}
                 centerValue={fmtIdrShort(mixTotal)}
                 centerLabel="30 days"
@@ -393,7 +386,7 @@ export function OverviewView({ s, now, queues }: { s: Scoped; now: number; queue
               {(Object.keys(data.mix) as Channel[]).map((c) => (
                 <div key={c} className="gap-2 flex items-center justify-between">
                   <dt className="min-w-0 gap-2 flex items-center text-muted">
-                    <span className={cn('size-2.5 rounded-sm shrink-0', CHANNEL_DOT[c])} />
+                    <span className={cn('size-2.5 rounded-sm shrink-0', CHANNEL_SERIES[c].fill)} />
                     <span className="truncate">{CHANNEL_LABEL[c]}</span>
                   </dt>
                   <dd className="gap-3 flex items-center">

@@ -31,6 +31,7 @@ import { type ReactNode, useState } from 'react'
 import { useAuth } from '../../auth/auth'
 import { StorefrontPreview } from '../../components/StorefrontPreview'
 import { LiveStorefront } from '../../components/LiveStorefront'
+import { LeaveGuard } from '../../components/LeaveGuard'
 import { ImageUpload } from '../../components/ImageUpload'
 import { useScoped } from '../../state/scoped'
 import { Advanced, ButtonPicker, CornerPicker, FontPicker, PalettePicker } from './LookPickers'
@@ -167,6 +168,7 @@ function BrandEditor({ saved }: { saved: BrandConfig }) {
 
   return (
     <>
+      <LeaveGuard when={canManage && dirty} what="the brand changes" />
       <PageHeader
         title="Look and feel"
         description="Your logo, colours and fonts. The preview changes as you pick."

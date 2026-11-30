@@ -281,7 +281,7 @@ export function MenusDialog({ onClose }: { onClose: () => void }) {
         )}
 
         <DialogFooter>
-          <Button variant="outline" onClick={onClose}>
+          <Button variant="ghost" onClick={onClose}>
             Cancel
           </Button>
           <Button onClick={() => void save()} disabled={saving}>

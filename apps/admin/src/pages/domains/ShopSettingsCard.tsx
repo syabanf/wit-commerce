@@ -9,13 +9,15 @@ import {
   CardHeader,
   CardTitle,
   FormField,
+  FormSection,
   Input,
   NativeSelect,
-  Switch,
+  SwitchField,
   toast,
 } from '@rc/ui'
 import { useState } from 'react'
 import { useAuth } from '../../auth/auth'
+import { LeaveGuard } from '../../components/LeaveGuard'
 import { useScoped } from '../../state/scoped'
 
 const LANGUAGE_OPTIONS = STORE_LANGUAGES.map((value) => ({ value, label: STORE_LANGUAGE_LABEL[value] }))
@@ -61,11 +63,14 @@ function ShopSettingsEditor({
     value < 0 ||
     value > 90 ||
     (value > 0 && value < LEGAL_RETURN_WORKING_DAYS)
+  const [tried, setTried] = useState(false)
   const dirty = value !== savedDays || off.join() !== savedOff.join() || language !== savedLanguage
 
   const toggle = (kind: ShopperEmailKind, on: boolean) =>
     setOff((list) => SHOPPER_EMAIL_KINDS.filter((k) => (k === kind ? !on : list.includes(k))))
   const save = async () => {
+    setTried(true)
+    if (invalid) return
     setSaving(true)
     try {
       await s.dispatchAsync({
@@ -89,6 +94,7 @@ function ShopSettingsEditor({
 
   return (
     <Card>
+      <LeaveGuard when={canManage && dirty} what="the shop settings" />
       <CardHeader>
         <CardTitle>Returns, shopper emails and language</CardTitle>
         <CardDescription>
@@ -102,16 +108,21 @@ function ShopSettingsEditor({
         <FormField
           label="Return window in days"
           hint={`0 turns change-of-mind and fit returns off. ${DEFAULT_RETURN_WINDOW_DAYS} unless you change it.`}
-          error={invalid ? `Enter 0, or a whole number from ${LEGAL_RETURN_WORKING_DAYS} to 90.` : undefined}
+          error={
+            tried && invalid
+              ? `Enter 0, or a whole number from ${LEGAL_RETURN_WORKING_DAYS} to 90.`
+              : undefined
+          }
           htmlFor="return-window"
         >
           <Input
             id="return-window"
             variant="soft"
             inputMode="numeric"
-            className="max-w-32"
+            className="max-w-40"
             inputClassName="tabular-nums"
-            disabled={!canManage}
+            suffix="days"
+            readOnly={!canManage}
             value={days}
             onChange={(e) => setDays(e.target.value.replace(/[^\d]/g, ''))}
           />
@@ -131,23 +142,20 @@ function ShopSettingsEditor({
             onChange={(e) => setLanguage(e.target.value as StoreLanguage)}
           />
         </FormField>
-        <div className="gap-2 sm:grid-cols-2 grid grid-cols-1">
+        <FormSection
+          title="Shopper emails"
+          description="Switch off an email your store sends some other way."
+        >
           {SHOPPER_EMAIL_KINDS.map((kind) => (
-            <label
+            <SwitchField
               key={kind}
-              className="gap-3 rounded-2xl px-4 py-3 text-sm flex items-center justify-between bg-surface-2"
-            >
-              <span>{SHOPPER_EMAIL_LABEL[kind]}</span>
-              <Switch
-                size="sm"
-                aria-label={SHOPPER_EMAIL_LABEL[kind]}
-                disabled={!canManage}
-                checked={!off.includes(kind)}
-                onCheckedChange={(on) => toggle(kind, on)}
-              />
-            </label>
+              label={SHOPPER_EMAIL_LABEL[kind]}
+              disabled={!canManage}
+              checked={!off.includes(kind)}
+              onCheckedChange={(on) => toggle(kind, on)}
+            />
           ))}
-        </div>
+        </FormSection>
         {canManage ? (
           <div className="gap-2 flex justify-end">
             <Button
@@ -157,12 +165,13 @@ function ShopSettingsEditor({
                 setDays(String(savedDays))
                 setOff(savedOff)
                 setLanguage(savedLanguage)
+                setTried(false)
               }}
             >
               Reset
             </Button>
-            <Button loading={saving} disabled={!dirty || invalid} onClick={save}>
-              Save
+            <Button loading={saving} disabled={!dirty} onClick={save}>
+              Save shop settings
             </Button>
           </div>
         ) : (

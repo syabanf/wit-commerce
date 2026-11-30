@@ -37,6 +37,7 @@ import { ExternalLink } from 'lucide-react'
 import { useState } from 'react'
 import { useAuth } from '../../auth/auth'
 import { storefrontUrl } from '../../lib/storefront'
+import { LeaveGuard } from '../../components/LeaveGuard'
 import { useScoped } from '../../state/scoped'
 import { ClosedDaysCard } from './ClosedDaysCard'
 import { TaxCard } from './TaxCard'
@@ -103,7 +104,7 @@ function LegalEditor({ saved }: { saved: SellerLegal }) {
 
   const text = (key: Exclude<keyof Draft, 'complaintDays'>) => ({
     value: draft[key],
-    disabled: !canManage,
+    readOnly: !canManage,
     variant: 'soft' as const,
     onChange: (e: { target: { value: string } }) => setDraft((d) => ({ ...d, [key]: e.target.value })),
   })
@@ -123,6 +124,7 @@ function LegalEditor({ saved }: { saved: SellerLegal }) {
 
   return (
     <>
+      <LeaveGuard when={canManage && dirty} what="your legal details" />
       <Card>
         <CardHeader>
           <div className="gap-2 flex flex-wrap items-center justify-between">
@@ -138,7 +140,7 @@ function LegalEditor({ saved }: { saved: SellerLegal }) {
             page.
           </CardDescription>
         </CardHeader>
-        <CardContent className="gap-4 md:grid-cols-2 grid grid-cols-1">
+        <CardContent className="gap-4 sm:grid-cols-2 grid grid-cols-1">
           <FormField label="Legal name" hint="As registered, e.g. PT Lari Nusantara.">
             <Input {...text('entityName')} />
           </FormField>
@@ -158,7 +160,7 @@ function LegalEditor({ saved }: { saved: SellerLegal }) {
           <FormField label="NPWP" hint="Optional. 15 or 16 digits.">
             <Input {...text('npwp')} />
           </FormField>
-          <FormField label="Registered address" className="md:col-span-2">
+          <FormField label="Registered address" className="sm:col-span-2">
             <Textarea rows={2} {...text('address')} />
           </FormField>
           <FormField
@@ -194,11 +196,12 @@ function LegalEditor({ saved }: { saved: SellerLegal }) {
           >
             <Input
               inputMode="numeric"
-              className="max-w-32"
+              className="max-w-40"
               inputClassName="tabular-nums"
+              suffix="days"
               placeholder={String(DEFAULT_COMPLAINT_DAYS)}
               variant="soft"
-              disabled={!canManage}
+              readOnly={!canManage}
               value={draft.complaintDays}
               onChange={(e) =>
                 setDraft((d) => ({ ...d, complaintDays: e.target.value.replace(/[^\d]/g, '') }))
@@ -233,7 +236,7 @@ function LegalEditor({ saved }: { saved: SellerLegal }) {
             to. Current version <span className="font-mono">{termsVersion(s.tenant, s.paymentTypes)}</span>.
           </CardDescription>
         </CardHeader>
-        <CardContent className="gap-4 md:grid-cols-2 grid grid-cols-1">
+        <CardContent className="gap-4 sm:grid-cols-2 grid grid-cols-1">
           <FormField label="Where disputes go">
             <NativeSelect
               variant="soft"
@@ -254,7 +257,7 @@ function LegalEditor({ saved }: { saved: SellerLegal }) {
           <FormField
             label="Extra clauses"
             hint="Optional, in Bahasa Indonesia. Added at the end of the terms; they cannot take away shopper rights."
-            className="md:col-span-2"
+            className="sm:col-span-2"
           >
             <Textarea rows={4} {...text('termsExtra')} />
           </FormField>
@@ -330,7 +333,7 @@ function DeliveryDaysCard() {
       variant="soft"
       className="w-20"
       inputClassName="tabular-nums"
-      disabled={!canManage}
+      readOnly={!canManage}
       value={draft[c]![edge]}
       onChange={(e) =>
         setDraft((d) => ({ ...d, [c]: { ...d[c]!, [edge]: e.target.value.replace(/[^\d]/g, '') } }))
@@ -340,6 +343,7 @@ function DeliveryDaysCard() {
 
   return (
     <Card>
+      <LeaveGuard when={canManage && dirty} what="the delivery days" />
       <CardHeader>
         <CardTitle>Delivery days</CardTitle>
         <CardDescription>

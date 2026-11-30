@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
+import { BRAND } from '../../lib/brand'
 
-// WIT palette, as the 3D scene needs plain numbers rather than CSS tokens.
-const RED = 0xed1c24
-const INK = 0x101112
-const BLUE = 0x83b3ee
-const PEARL = 0xf4f1ee
+// WIT palette from the BRAND mirror, as the 3D scene cannot read CSS tokens. Mist is the canvas grey.
+const RED = BRAND.accent
+const INK = BRAND.ink
+const BLUE = BRAND.info
+const MIST = BRAND.border
 
 const TILES = 16
 
@@ -83,7 +84,7 @@ export function Hero3D({ className }: { className?: string }) {
     chromeRing.rotation.set(Math.PI / 1.7, -0.5, 0)
     stage.add(redRing, chromeRing)
 
-    const glossy = (color: number, metal = 0.1) =>
+    const glossy = (color: string, metal = 0.1) =>
       new THREE.MeshPhysicalMaterial({
         color,
         metalness: metal,
@@ -91,7 +92,7 @@ export function Hero3D({ className }: { className?: string }) {
         clearcoat: 1,
         clearcoatRoughness: 0.05,
       })
-    const tileMaterials = [glossy(RED), glossy(INK, 0.2), glossy(BLUE), glossy(PEARL), glossy(RED), chrome]
+    const tileMaterials = [glossy(RED), glossy(INK, 0.2), glossy(BLUE), glossy(MIST), glossy(RED), chrome]
     const tileGeometry = new RoundedBoxGeometry(0.62, 0.36, 0.18, 4, 0.08)
     const orbit = new THREE.Group()
     for (let i = 0; i < TILES; i++) {
@@ -195,7 +196,9 @@ export function Hero3D({ className }: { className?: string }) {
       <div
         className={className}
         aria-hidden
-        style={{ background: 'radial-gradient(circle at 60% 45%, #fff 0, #fdeced 35%, transparent 70%)' }}
+        style={{
+          background: `radial-gradient(circle at 60% 45%, white 0, ${BRAND.accentSoft} 35%, transparent 70%)`,
+        }}
       />
     )
   }

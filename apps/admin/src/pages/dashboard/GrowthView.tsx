@@ -35,11 +35,11 @@ import { windowStart } from '../analytics/lib'
 
 const STAGES: { stage: LifecycleStage; className: string }[] = [
   { stage: 'registered', className: 'bg-chart-muted' },
-  { stage: 'first_buyer', className: 'bg-info' },
-  { stage: 'repeat_buyer', className: 'bg-ink' },
-  { stage: 'loyal', className: 'bg-success' },
+  { stage: 'first_buyer', className: 'bg-silver' },
+  { stage: 'repeat_buyer', className: 'bg-info' },
+  { stage: 'loyal', className: 'bg-ink' },
   { stage: 'vip', className: 'bg-accent' },
-  { stage: 'at_risk', className: 'bg-warning' },
+  { stage: 'at_risk', className: 'bg-muted' },
 ]
 
 export function GrowthView({ s, now }: { s: Scoped; now: number }) {

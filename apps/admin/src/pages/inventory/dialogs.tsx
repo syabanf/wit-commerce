@@ -155,7 +155,7 @@ function AdjustForm({ level, onDone }: { level: StockLevel | ModifierStockLevel;
         </FormField>
       </div>
       <DialogFooter>
-        <Button type="button" variant="outline" onClick={onDone}>
+        <Button type="button" variant="ghost" onClick={onDone}>
           Cancel
         </Button>
         <Button type="submit">
@@ -190,16 +190,18 @@ export function ReceiveDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent size="md">
-        {open && <ReceiveForm
+        {open && (
+          <ReceiveForm
             initialTarget={initialTarget}
             initialCategoryId={initialCategoryId}
             initialProductId={initialProductId}
             initialVariantId={initialVariantId}
             initialGroupId={initialGroupId}
-          initialOptionId={initialOptionId}
-          initialWarehouseId={initialWarehouseId}
-          onDone={() => onOpenChange(false)}
-        />}
+            initialOptionId={initialOptionId}
+            initialWarehouseId={initialWarehouseId}
+            onDone={() => onOpenChange(false)}
+          />
+        )}
       </DialogContent>
     </Dialog>
   )
@@ -413,7 +415,7 @@ function ReceiveForm({
         </FormField>
       </div>
       <DialogFooter>
-        <Button type="button" variant="outline" onClick={onDone}>
+        <Button type="button" variant="ghost" onClick={onDone}>
           Cancel
         </Button>
         <Button type="submit">Receive stock</Button>

@@ -13,18 +13,19 @@ import { CHANNEL_LABEL, type Channel } from '@rc/types'
 import { BarList, ColumnChart, Donut, EmptyState, LineChart, StatCard } from '@rc/ui'
 import { Eye, Receipt, ShoppingBag, ShoppingCart, Wallet } from 'lucide-react'
 import { useMemo } from 'react'
+import { SERIES } from '../../lib/brand'
 import { useScoped } from '../../state/scoped'
 import { ChartCard } from './ChartCard'
 import { changeHint, revenueByCategory, visitorsPerDay, windowStart } from './lib'
 
 const CHANNEL_ORDER: Channel[] = ['web', 'personal_store', 'agent', 'marketplace', 'whatsapp', 'pos']
 const CHANNEL_COLOR: Record<Channel, string> = {
-  web: 'var(--color-ink)',
-  personal_store: 'var(--color-info)',
-  marketplace: 'var(--color-accent)',
-  whatsapp: 'var(--color-warning)',
-  pos: 'var(--color-success)',
-  agent: 'var(--color-chart-muted)',
+  web: SERIES[0].color,
+  marketplace: SERIES[1].color,
+  personal_store: SERIES[2].color,
+  whatsapp: SERIES[3].color,
+  pos: SERIES[4].color,
+  agent: SERIES[5].color,
 }
 
 export function CommerceTab({ days, today }: { days: number; today: number }) {

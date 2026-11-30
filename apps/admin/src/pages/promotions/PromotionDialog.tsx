@@ -26,6 +26,8 @@ import {
   DialogTitle,
   FormField,
   Input,
+  MoneyInput,
+  NumberInput,
   SegmentedControl,
   cn,
   toast,
@@ -75,7 +77,6 @@ export function PromotionDialog({ open, onOpenChange, editing, readOnly = false 
   )
 }
 
-const digitsOnly = (value: string) => value.replace(/[^\d]/g, '')
 const numberOr = (value: string, fallback: number) => (value.trim() ? Number(value) : fallback)
 const isWhole = (n: number, min: number, max = Number.MAX_SAFE_INTEGER) =>
   Number.isInteger(n) && n >= min && n <= max
@@ -246,19 +247,19 @@ function PromotionForm({
     options: { required?: boolean; hint?: string; placeholder?: string },
   ) => (
     <FormField
-      label={label}
+      label={label.replace(/ \((Rp|%)\)$/, '')}
       required={options.required}
       htmlFor={`promo-${key}`}
       error={show(errors[key])}
       hint={options.hint}
     >
-      <Input
+      <NumberInput
         id={`promo-${key}`}
-        inputMode="numeric"
-        inputClassName="tabular-nums"
+        prefix={label.endsWith('(Rp)') ? 'Rp' : undefined}
+        suffix={label.endsWith('(%)') ? '%' : undefined}
         value={draft[key]}
         placeholder={options.placeholder}
-        onChange={(e) => set({ [key]: digitsOnly(e.target.value) })}
+        onValueChange={(v) => set({ [key]: v })}
       />
     </FormField>
   )
@@ -349,7 +350,7 @@ function PromotionForm({
           </>
         )}
         {kind === 'fixed' &&
-          numberField('value', 'Amount off (Rp)', { required: true, placeholder: '100000' })}
+          numberField('value', 'Amount off (Rp)', { required: true, placeholder: '100.000' })}
         {kind === 'bxgy' && (
           <div className="gap-3 sm:col-span-2 sm:grid-cols-3 grid grid-cols-1">
             {numberField('buyQty', 'Buy', { required: true, hint: 'Items the shopper pays for.' })}
@@ -383,7 +384,7 @@ function PromotionForm({
         )}
 
         <FormField
-          label="Minimum spend (Rp)"
+          label="Minimum spend"
           htmlFor="promo-min"
           error={show(errors.minSpend)}
           hint={
@@ -392,13 +393,7 @@ function PromotionForm({
               : 'Optional. Empty means any order.'
           }
         >
-          <Input
-            id="promo-min"
-            inputMode="numeric"
-            inputClassName="tabular-nums"
-            value={draft.minSpend}
-            onChange={(e) => set({ minSpend: digitsOnly(e.target.value) })}
-          />
+          <MoneyInput id="promo-min" value={draft.minSpend} onValueChange={(v) => set({ minSpend: v })} />
         </FormField>
         <FormField
           label="Usage limit"
@@ -406,12 +401,10 @@ function PromotionForm({
           error={show(errors.usageLimit)}
           hint={used ? `Optional. ${used} used so far.` : 'Optional. Empty means unlimited.'}
         >
-          <Input
+          <NumberInput
             id="promo-limit"
-            inputMode="numeric"
-            inputClassName="tabular-nums"
             value={draft.usageLimit}
-            onChange={(e) => set({ usageLimit: digitsOnly(e.target.value) })}
+            onValueChange={(v) => set({ usageLimit: v })}
           />
         </FormField>
 
@@ -508,7 +501,7 @@ function PromotionForm({
       </fieldset>
 
       <DialogFooter>
-        <Button type="button" variant="outline" onClick={onDone}>
+        <Button type="button" variant="ghost" onClick={onDone}>
           {readOnly ? 'Close' : 'Cancel'}
         </Button>
         {!readOnly && <Button type="submit">{editing ? 'Save changes' : 'Create promotion'}</Button>}

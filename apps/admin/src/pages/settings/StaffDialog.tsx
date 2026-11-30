@@ -2,8 +2,10 @@ import { ApiError, type IssuedStaff } from '@rc/api'
 import { ROLE_LABEL, type Role, type User } from '@rc/types'
 import {
   Button,
+  Checkbox,
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -42,8 +44,20 @@ export function StaffDialog({
   const brands = s.state.tenants.filter((t) => platform || s.user.tenantIds.includes(t.id))
   const roles = ROLES.filter((r) => platform || r !== 'platform_admin')
 
+  const [tried, setTried] = useState(false)
+  const errors = {
+    name: !name.trim() ? 'Enter their full name.' : undefined,
+    email:
+      !person && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ? 'Enter a valid work email.' : undefined,
+    brands:
+      role !== 'platform_admin' && !tenantIds.length ? 'Pick at least one brand they work on.' : undefined,
+  }
+  const show = (message: string | undefined) => (tried ? message : undefined)
+
   const submit = async (e: FormEvent) => {
     e.preventDefault()
+    setTried(true)
+    if (Object.values(errors).some(Boolean)) return
     setBusy(true)
     setError('')
     const input = { name, title, role, tenantIds: role === 'platform_admin' ? [] : tenantIds }
@@ -71,9 +85,14 @@ export function StaffDialog({
         <form onSubmit={(e) => void submit(e)} noValidate>
           <DialogHeader>
             <DialogTitle>{person ? `Edit ${person.name}` : 'Add staff'}</DialogTitle>
+            <DialogDescription>
+              {person
+                ? 'The role decides which pages they see. Their email stays as it is.'
+                : 'They get an email to choose a password, then see the pages their role allows.'}
+            </DialogDescription>
           </DialogHeader>
-          <div className="mt-4 gap-4 grid grid-cols-1">
-            <FormField label="Full name" htmlFor="staff-name" required>
+          <div className="gap-4 sm:grid-cols-2 grid grid-cols-1">
+            <FormField label="Full name" htmlFor="staff-name" required error={show(errors.name)}>
               <Input id="staff-name" value={name} onChange={(e) => setName(e.target.value)} />
             </FormField>
             {!person && (
@@ -81,7 +100,8 @@ export function StaffDialog({
                 label="Work email"
                 htmlFor="staff-email"
                 required
-                hint="We email them an invitation to choose a password. It cannot change later."
+                hint="It cannot change later."
+                error={show(errors.email)}
               >
                 <Input
                   id="staff-email"
@@ -119,38 +139,43 @@ export function StaffDialog({
               />
             </FormField>
             {role !== 'platform_admin' && (
-              <fieldset>
-                <legend className="mb-2 text-sm font-medium">Brands</legend>
-                <div className="space-y-1">
+              <fieldset
+                className="sm:col-span-2"
+                aria-describedby={show(errors.brands) ? 'staff-brands-error' : undefined}
+              >
+                <legend className="mb-1 text-sm font-medium">
+                  Brands
+                  <span aria-hidden="true" className="ml-0.5 text-accent">
+                    *
+                  </span>
+                </legend>
+                <div className="gap-x-4 sm:grid-cols-2 grid grid-cols-1">
                   {brands.map((t) => (
-                    <label
+                    <Checkbox
                       key={t.id}
-                      className="min-h-11 gap-3 rounded-xl px-2 text-sm flex items-center hover:bg-surface-2"
-                    >
-                      <input
-                        type="checkbox"
-                        className="size-4 accent-accent-strong"
-                        disabled={self}
-                        checked={tenantIds.includes(t.id)}
-                        onChange={(e) =>
-                          setTenantIds((ids) =>
-                            e.target.checked ? [...ids, t.id] : ids.filter((id) => id !== t.id),
-                          )
-                        }
-                      />
-                      {t.name}
-                    </label>
+                      label={t.name}
+                      disabled={self}
+                      checked={tenantIds.includes(t.id)}
+                      onCheckedChange={(checked) =>
+                        setTenantIds((ids) => (checked ? [...ids, t.id] : ids.filter((id) => id !== t.id)))
+                      }
+                    />
                   ))}
                 </div>
+                {show(errors.brands) && (
+                  <p id="staff-brands-error" className="mt-1 text-xs text-danger">
+                    {errors.brands}
+                  </p>
+                )}
               </fieldset>
             )}
             {error && (
-              <p role="alert" className="text-sm font-medium text-danger">
+              <p role="alert" className="text-sm font-medium sm:col-span-2 text-danger">
                 {error}
               </p>
             )}
           </div>
-          <DialogFooter className="mt-6">
+          <DialogFooter>
             <Button type="button" variant="ghost" onClick={onClose}>
               Cancel
             </Button>

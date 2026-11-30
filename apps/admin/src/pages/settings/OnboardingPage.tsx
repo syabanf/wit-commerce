@@ -44,6 +44,7 @@ import {
   IconTile,
   Input,
   KeyValue,
+  MoneyInput,
   NativeSelect,
   PageHeader,
   SegmentedControl,
@@ -511,12 +512,10 @@ function Wizard() {
                     : 'Use 0 to always charge shipping.'
                 }
               >
-                <Input
-                  inputMode="numeric"
+                <MoneyInput
                   value={draft.freeShippingMin}
                   leftIcon={<span className="text-xs font-semibold">Rp</span>}
-                  inputClassName="tabular-nums"
-                  onChange={(e) => set('freeShippingMin', e.target.value.replace(/[^\d]/g, ''))}
+                  onValueChange={(v) => set('freeShippingMin', v)}
                 />
               </FormField>
             </StepBody>

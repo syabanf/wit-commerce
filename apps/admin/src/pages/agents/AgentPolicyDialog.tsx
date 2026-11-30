@@ -10,8 +10,8 @@ import {
   DialogHeader,
   DialogTitle,
   FormField,
-  Input,
-  Switch,
+  NumberInput,
+  SwitchField,
 } from '@rc/ui'
 import { type FormEvent, type ReactNode, useState } from 'react'
 import { useScoped } from '../../state/scoped'
@@ -24,7 +24,6 @@ type Props = {
   onSaved: (policy: AgentPolicy) => void
 }
 
-const digitsOnly = (value: string) => value.replace(/[^\d]/g, '')
 const toggle = <T,>(list: T[], item: T) =>
   list.includes(item) ? list.filter((x) => x !== item) : [...list, item]
 
@@ -125,13 +124,12 @@ function AgentPolicyForm({
           error={show(errors.maxPct)}
           hint={negotiation ? 'The store grants up to this on its own.' : 'Turn on negotiation to set it.'}
         >
-          <Input
+          <NumberInput
+            suffix="%"
             id="agent-max-pct"
-            inputMode="numeric"
-            inputClassName="tabular-nums"
             disabled={!negotiation}
             value={negotiation ? maxPct : '0'}
-            onChange={(e) => setMaxPct(digitsOnly(e.target.value))}
+            onValueChange={(v) => setMaxPct(v)}
           />
         </FormField>
         <ChipField label="Accepted agents" error={show(errors.kinds)} className="sm:col-span-2">
@@ -163,7 +161,7 @@ function AgentPolicyForm({
         </ChipField>
       </div>
       <DialogFooter>
-        <Button type="button" variant="outline" onClick={() => onDone(null)}>
+        <Button type="button" variant="ghost" onClick={() => onDone(null)}>
           Cancel
         </Button>
         <Button type="submit">Save policy</Button>
@@ -183,15 +181,7 @@ function SwitchRow({
   checked: boolean
   onChange: (checked: boolean) => void
 }) {
-  return (
-    <label className="gap-3 rounded-2xl p-3 flex items-center justify-between bg-surface-2">
-      <span className="min-w-0">
-        <span className="text-sm font-medium block">{label}</span>
-        <span className="text-xs block text-muted">{hint}</span>
-      </span>
-      <Switch checked={checked} onCheckedChange={onChange} aria-label={label} />
-    </label>
-  )
+  return <SwitchField label={label} description={hint} checked={checked} onCheckedChange={onChange} />
 }
 
 /** A labelled group of toggle chips; FormField wants a single control, so this one is a fieldset. */

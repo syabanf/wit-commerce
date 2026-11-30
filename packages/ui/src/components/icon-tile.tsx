@@ -12,7 +12,7 @@ const iconTileVariants = cva('flex shrink-0 items-center justify-center [&_svg]:
       danger: 'bg-accent-soft text-accent',
       success: 'bg-success-soft text-success',
       warning: 'bg-warning-soft text-warning',
-      info: 'bg-info-soft text-info',
+      info: 'bg-info-soft text-info-text',
       ink: 'bg-ink text-on-ink',
       accent: 'bg-accent text-white',
     },

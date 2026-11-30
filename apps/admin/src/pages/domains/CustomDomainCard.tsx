@@ -171,7 +171,7 @@ function DomainEditor() {
   if (!tenant.domain) {
     if (!canManage) return <p className="text-xs text-muted">No custom domain. Your role cannot add one.</p>
     return (
-      <form onSubmit={connect} className="rounded-2xl p-3 space-y-3 bg-surface-2">
+      <form onSubmit={connect} noValidate className="rounded-2xl p-3 space-y-3 bg-surface-2">
         <FormField
           label="Your domain"
           hint="The address you bought, for example www.yourstore.com. You add two records for it next."

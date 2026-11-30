@@ -6,8 +6,8 @@ import { invalidClass } from './input'
 
 const variantClasses = {
   default:
-    'h-11 w-full rounded-2xl border border-border bg-card pl-4 pr-10 focus:border-accent focus:ring-2 focus:ring-accent/20 disabled:bg-surface',
-  soft: 'h-11 w-full rounded-2xl border-0 bg-surface pl-4 pr-10 focus:ring-2 focus:ring-accent/20',
+    'h-11 w-full rounded-2xl border border-border bg-card pl-4 pr-10 focus:border-accent focus:ring-2 focus:ring-accent/40 disabled:bg-surface',
+  soft: 'h-11 w-full rounded-2xl border-0 bg-surface pl-4 pr-10 focus:ring-2 focus:ring-accent/40',
   inline:
     'h-8 rounded-full bg-transparent pl-3 pr-8 font-medium hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-accent/40',
 } as const

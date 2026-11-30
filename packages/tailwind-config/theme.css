@@ -1,5 +1,5 @@
-/* WIT UI style tokens for the WIT Commerce apps (Tailwind v4 @theme).
-   One accent (WIT red), one ink, a grey ladder, and a calm blue for informational states.
+/* WIT UI style tokens for the WIT Commerce apps (Tailwind v4 @theme), on the WIT.id palette.
+   One accent (WIT red), one ink, a grey ladder, and the WIT soft blue as the only second hue.
    Classes: bg-accent, text-ink, bg-surface, bg-card, border-border, text-muted, bg-info-soft … */
 @import 'tw-animate-css';
 
@@ -13,8 +13,11 @@
   --color-accent-strong: #c9141b;
   --color-accent-dark: #a80f15;
   --color-accent-soft: #fdeced;
-  --color-info: #2f6db5;
-  --color-info-soft: #eaf0f8;
+  /* WIT soft blue: fills, chart series and dots. Text on light backgrounds uses info-text
+     (5.28:1 on card, 4.68:1 on info-soft); soft blue itself never carries text. */
+  --color-info: #83b3ee;
+  --color-info-text: #2f6db5;
+  --color-info-soft: #eaf2fc;
 
   /* neutral ladder */
   --color-ink: #101112;

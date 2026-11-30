@@ -12,7 +12,7 @@ import {
   FormField,
   Input,
   NativeSelect,
-  Switch,
+  SwitchField,
 } from '@rc/ui'
 import { type FormEvent, useState } from 'react'
 import { CategoriesPicker } from '../../components/pickers'
@@ -193,7 +193,7 @@ function AttributeForm({
         />
       </div>
       <DialogFooter>
-        <Button type="button" variant="outline" onClick={() => onDone(null)}>
+        <Button type="button" variant="ghost" onClick={() => onDone(null)}>
           Cancel
         </Button>
         <Button type="submit">{editing ? 'Save attribute' : 'Create attribute'}</Button>
@@ -213,13 +213,5 @@ function ToggleRow({
   checked: boolean
   onChange: (v: boolean) => void
 }) {
-  return (
-    <label className="gap-3 rounded-2xl p-3 flex items-center justify-between bg-surface-2">
-      <span className="min-w-0">
-        <span className="text-sm font-medium block">{title}</span>
-        <span className="text-xs block text-muted">{text}</span>
-      </span>
-      <Switch checked={checked} onCheckedChange={onChange} aria-label={title} />
-    </label>
-  )
+  return <SwitchField label={title} description={text} checked={checked} onCheckedChange={onChange} />
 }

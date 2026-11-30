@@ -72,7 +72,7 @@ function Hero() {
         className="inset-0 absolute -z-20"
         style={{
           background:
-            'radial-gradient(60% 55% at 72% 42%, rgba(237,28,36,0.10), transparent 70%), radial-gradient(45% 45% at 30% 80%, rgba(131,179,238,0.22), transparent 70%)',
+            'radial-gradient(60% 55% at 72% 42%, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 70%), radial-gradient(45% 45% at 30% 80%, color-mix(in srgb, var(--color-info) 22%, transparent), transparent 70%)',
         }}
       />
       <div className="max-w-6xl px-4 sm:px-6 mx-auto grid">
@@ -146,7 +146,7 @@ function ClaimForm() {
           placeholder="Name your store"
           maxLength={60}
           autoComplete="off"
-          className="h-12 min-w-0 px-4 text-base flex-1 rounded-full bg-transparent outline-none placeholder:text-silver"
+          className="h-12 min-w-0 px-4 text-base flex-1 rounded-full bg-transparent outline-none placeholder:text-muted"
         />
         <button type="submit" className={buttonClass('ink')}>
           Create store <ArrowRight className="size-4" aria-hidden />

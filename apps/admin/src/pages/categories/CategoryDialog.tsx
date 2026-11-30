@@ -128,7 +128,7 @@ function CategoryForm({
         </FormField>
       </div>
       <DialogFooter>
-        <Button type="button" variant="outline" onClick={() => onDone(null)}>
+        <Button type="button" variant="ghost" onClick={() => onDone(null)}>
           Cancel
         </Button>
         <Button type="submit">{editing ? 'Save category' : 'Create category'}</Button>

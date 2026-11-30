@@ -53,15 +53,16 @@ export function HolidaysPage() {
   const shown = (holidays ?? []).filter((h) => h.date.startsWith(year))
   const unconfirmed = (holidays ?? []).filter((h) => !h.confirmed).length
 
-  const blocker = !isCalendarDate(draft.date)
-    ? 'Pick a date.'
-    : !draft.name.trim()
-      ? 'Name the holiday.'
-      : null
+  const [tried, setTried] = useState(false)
+  const errors = {
+    date: !isCalendarDate(draft.date) ? 'Pick a date.' : undefined,
+    name: !draft.name.trim() ? 'Name the holiday.' : undefined,
+  }
 
   const save = async (e: FormEvent) => {
     e.preventDefault()
-    if (blocker) return
+    setTried(true)
+    if (errors.date || errors.name) return
     setSaving(true)
     try {
       const { date, ...input } = draft
@@ -69,6 +70,7 @@ export function HolidaysPage() {
       set(next.holidays)
       setYear(date.slice(0, 4))
       setDraft(EMPTY)
+      setTried(false)
       toast('Holiday saved', { tone: 'success', description: `${dateLabel(date)}: ${input.name.trim()}` })
     } catch (err) {
       toast('Not saved', { tone: 'danger', description: message(err) })
@@ -136,10 +138,11 @@ export function HolidaysPage() {
             </CardHeader>
             <CardContent>
               <form
-                className="gap-3 md:grid-cols-[10rem_minmax(0,1fr)_12rem_auto_auto] md:items-end grid grid-cols-1"
+                noValidate
+                className="gap-4 sm:grid-cols-2 lg:grid-cols-[10rem_minmax(0,1fr)_12rem_auto_auto] lg:items-start grid grid-cols-1"
                 onSubmit={save}
               >
-                <FormField label="Date">
+                <FormField label="Date" required error={tried ? errors.date : undefined}>
                   <Input
                     type="date"
                     variant="soft"
@@ -147,7 +150,7 @@ export function HolidaysPage() {
                     onChange={(e) => setDraft((d) => ({ ...d, date: e.target.value }))}
                   />
                 </FormField>
-                <FormField label="Name">
+                <FormField label="Name" required error={tried ? errors.name : undefined}>
                   <Input
                     variant="soft"
                     maxLength={120}
@@ -173,7 +176,11 @@ export function HolidaysPage() {
                     />
                   </div>
                 </FormField>
-                <Button type="submit" loading={saving} disabled={!!blocker}>
+                <Button
+                  type="submit"
+                  loading={saving}
+                  className="lg:mt-[1.625rem] sm:col-span-2 lg:col-span-1"
+                >
                   Save holiday
                 </Button>
               </form>

@@ -397,7 +397,7 @@ function AddStepForm({ automation, onDone }: { automation: Automation; onDone: (
         </FormField>
       </div>
       <DialogFooter>
-        <Button type="button" variant="outline" onClick={onDone}>
+        <Button type="button" variant="ghost" onClick={onDone}>
           Cancel
         </Button>
         <Button type="submit">Add step</Button>

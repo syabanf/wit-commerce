@@ -66,13 +66,13 @@ type Row<T> =
 const COUNTER_THRESHOLD = 20
 
 const triggerVariants = cva(
-  'flex min-w-0 items-center gap-2 text-left text-sm text-foreground transition-colors focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60',
+  'flex min-w-0 items-center gap-2 text-left text-base md:text-sm text-foreground transition-colors focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60',
   {
     variants: {
       variant: {
         default:
-          'h-11 w-full rounded-2xl border border-border bg-card px-4 focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/20 data-[state=open]:border-accent disabled:bg-surface',
-        soft: 'h-11 w-full rounded-2xl bg-surface px-4 focus-visible:ring-2 focus-visible:ring-accent/20',
+          'h-11 w-full rounded-2xl border border-border bg-card px-4 focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/40 data-[state=open]:border-accent disabled:bg-surface',
+        soft: 'h-11 w-full rounded-2xl bg-surface px-4 focus-visible:ring-2 focus-visible:ring-accent/40',
         inline:
           'h-8 max-w-full rounded-full px-3 font-medium hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-accent/40 data-[state=open]:bg-black/5',
       },
@@ -122,7 +122,7 @@ function ComboboxRoot<T>(props: RootProps<T>) {
       aria-expanded={open}
       aria-controls={open ? listId : undefined}
       // A combobox takes no name from its content. A field label names it through `id`; otherwise the placeholder does.
-      aria-label={ariaLabel ?? (id ? undefined : placeholder)}
+      aria-label={ariaLabel ?? (field.id ? undefined : placeholder)}
       aria-describedby={field.describedBy}
       aria-invalid={isInvalid || undefined}
       disabled={disabled}

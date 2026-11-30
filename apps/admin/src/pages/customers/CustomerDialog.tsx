@@ -72,7 +72,10 @@ function CustomerForm({ editing, onClose }: { editing: Customer | null; onClose:
     const list = summary?.cities ?? []
     return draft.city && !list.includes(draft.city) ? [draft.city, ...list] : list
   }, [summary, draft.city])
-  const tags = useMemo(() => [...new Set([...(summary?.tags ?? []), ...draft.tags])].sort(), [summary, draft.tags])
+  const tags = useMemo(
+    () => [...new Set([...(summary?.tags ?? []), ...draft.tags])].sort(),
+    [summary, draft.tags],
+  )
 
   const name = draft.name.trim()
   const email = draft.email.trim()
@@ -262,7 +265,7 @@ function CustomerForm({ editing, onClose }: { editing: Customer | null; onClose:
       </div>
 
       <DialogFooter>
-        <Button type="button" variant="outline" onClick={onClose}>
+        <Button type="button" variant="ghost" onClick={onClose}>
           Cancel
         </Button>
         <Button type="submit" disabled={!editing && !summary}>

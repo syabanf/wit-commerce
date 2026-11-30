@@ -1,6 +1,6 @@
 import { newId, optionCombinations, variantLabel } from '@rc/fixtures'
 import type { Product, ProductOption } from '@rc/types'
-import { Button, Input, Switch, cn } from '@rc/ui'
+import { Button, Input, MoneyInput, groupDigits, Switch, cn } from '@rc/ui'
 import { Plus, Trash2, X } from 'lucide-react'
 import { type KeyboardEvent, useState } from 'react'
 import { MAX_OPTIONS, MAX_VARIANTS, comboKey, defaultSku, sameValues } from './lib'
@@ -33,7 +33,6 @@ export interface VariantRow {
 }
 
 const NAME_HINTS = ['Size', 'Colour', 'Material']
-const digitsOnly = (value: string) => value.replace(/[^\d]/g, '')
 
 export const toOptionDrafts = (options: readonly ProductOption[]): OptionDraft[] =>
   options.map((o) => ({ key: newId('opt'), name: o.name, values: [...o.values] }))
@@ -144,7 +143,7 @@ function ValuesInput({
   return (
     <div
       className={cn(
-        'min-h-11 min-w-0 gap-1.5 rounded-2xl px-2 py-1.5 flex flex-wrap items-center bg-card focus-within:ring-2 focus-within:ring-accent/20',
+        'min-h-11 min-w-0 gap-1.5 rounded-2xl px-2 py-1.5 flex flex-wrap items-center bg-card focus-within:ring-2 focus-within:ring-accent/40',
         invalid && 'ring-2 ring-danger/25',
       )}
     >
@@ -293,14 +292,12 @@ export function VariantRows({
                 inputClassName="font-mono uppercase"
                 onChange={(e) => onChange(r.key, { sku: e.target.value })}
               />
-              <Input
+              <MoneyInput
                 aria-label={`Price for ${r.label}`}
-                inputMode="numeric"
-                inputClassName="tabular-nums"
                 value={r.price}
                 disabled={!r.enabled}
-                placeholder={basePrice || 'Price'}
-                onChange={(e) => onChange(r.key, { price: digitsOnly(e.target.value) })}
+                placeholder={basePrice ? groupDigits(basePrice) : 'Price'}
+                onValueChange={(v) => onChange(r.key, { price: v })}
               />
               <Input
                 aria-label={`Barcode for ${r.label}`}

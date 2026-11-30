@@ -92,7 +92,7 @@ export function HomePage() {
         to={paths.store}
         className="gap-3 p-5 flex items-center rounded-[24px] bg-info-soft transition-transform focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none active:scale-[0.98]"
       >
-        <span className="size-11 flex shrink-0 items-center justify-center rounded-full bg-card text-info">
+        <span className="size-11 flex shrink-0 items-center justify-center rounded-full bg-card text-info-text">
           <Store aria-hidden="true" className="size-5" />
         </span>
         <span className="min-w-0 flex-1">
@@ -101,7 +101,7 @@ export function HomePage() {
             {storeUrl} · {template?.name ?? 'No template'}
           </span>
         </span>
-        <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-info" />
+        <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-info-text" />
       </Link>
 
       <Section

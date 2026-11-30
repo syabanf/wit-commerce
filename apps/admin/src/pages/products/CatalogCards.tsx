@@ -193,7 +193,7 @@ function AttributesForm({
         })}
       </div>
       <DialogFooter>
-        <Button type="button" variant="outline" onClick={onDone}>
+        <Button type="button" variant="ghost" onClick={onDone}>
           Cancel
         </Button>
         <Button type="submit">Save attributes</Button>

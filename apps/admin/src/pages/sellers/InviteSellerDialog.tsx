@@ -198,7 +198,7 @@ function InviteForm({ onDone }: { onDone: (seller: Seller | null) => void }) {
           />
         </FormField>
         <FormField
-          label="Commission (%)"
+          label="Commission"
           required
           htmlFor="sel-commission"
           error={show(errors.commission)}
@@ -206,6 +206,7 @@ function InviteForm({ onDone }: { onDone: (seller: Seller | null) => void }) {
         >
           <Input
             id="sel-commission"
+            suffix="%"
             inputMode="decimal"
             inputClassName="tabular-nums"
             value={draft.commission}
@@ -249,7 +250,7 @@ function InviteForm({ onDone }: { onDone: (seller: Seller | null) => void }) {
         </FormField>
       </div>
       <DialogFooter>
-        <Button type="button" variant="outline" onClick={() => onDone(null)}>
+        <Button type="button" variant="ghost" onClick={() => onDone(null)}>
           Cancel
         </Button>
         <Button type="submit">Send invite</Button>

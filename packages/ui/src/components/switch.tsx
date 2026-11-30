@@ -1,3 +1,4 @@
+import { useId, type ReactNode } from 'react'
 import { cn } from '../lib/cn'
 import { useFieldControl } from './form-field'
 
@@ -49,5 +50,35 @@ export function Switch({
         )}
       />
     </button>
+  )
+}
+
+export type SwitchFieldProps = {
+  label: ReactNode
+  description?: ReactNode
+  checked: boolean
+  onCheckedChange: (checked: boolean) => void
+  disabled?: boolean
+  className?: string
+}
+
+/** The boolean row of a form: title and one line on the left, the switch on the right. */
+export function SwitchField({
+  label,
+  description,
+  checked,
+  onCheckedChange,
+  disabled = false,
+  className,
+}: SwitchFieldProps) {
+  const id = useId()
+  return (
+    <div className={cn('gap-3 rounded-2xl p-3 flex items-center justify-between bg-surface-2', className)}>
+      <label htmlFor={id} className={cn('min-w-0', disabled ? 'cursor-not-allowed' : 'cursor-pointer')}>
+        <span className="text-sm font-medium block text-foreground">{label}</span>
+        {description !== undefined && <span className="text-xs block text-muted">{description}</span>}
+      </label>
+      <Switch id={id} checked={checked} onCheckedChange={onCheckedChange} disabled={disabled} />
+    </div>
   )
 }

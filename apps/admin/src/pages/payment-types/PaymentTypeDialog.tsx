@@ -11,8 +11,9 @@ import {
   DialogTitle,
   FormField,
   Input,
+  MoneyInput,
   NativeSelect,
-  Switch,
+  SwitchField,
   Textarea,
 } from '@rc/ui'
 import { type FormEvent, useMemo, useState } from 'react'
@@ -30,8 +31,6 @@ const METHOD_OPTIONS = (Object.keys(PAYMENT_METHOD_LABEL) as PaymentMethod[]).ma
   value: m,
   label: PAYMENT_METHOD_LABEL[m],
 }))
-
-const digitsOnly = (value: string) => value.replace(/[^\d]/g, '')
 
 export function PaymentTypeDialog({ open, onOpenChange, editing, onSaved }: Props) {
   return (
@@ -179,13 +178,14 @@ function PaymentTypeForm({
           />
         </FormField>
         <FormField
-          label="Fee (%)"
+          label="Fee"
           error={show(errors.feePercent)}
           hint="Percent of the order the gateway keeps."
           htmlFor="pay-fee-pct"
         >
           <Input
             id="pay-fee-pct"
+            suffix="%"
             inputMode="decimal"
             inputClassName="tabular-nums"
             value={feePercent}
@@ -193,39 +193,24 @@ function PaymentTypeForm({
             onChange={(e) => setFeePercent(e.target.value.replace(',', '.').replace(/[^\d.]/g, ''))}
           />
         </FormField>
-        <FormField label="Fixed fee (Rp)" hint="Charged on every payment." htmlFor="pay-fee-fixed">
-          <Input
+        <FormField label="Fixed fee" hint="Charged on every payment." htmlFor="pay-fee-fixed">
+          <MoneyInput
             id="pay-fee-fixed"
-            inputMode="numeric"
-            inputClassName="tabular-nums"
             value={feeFixed}
             placeholder="0"
-            onChange={(e) => setFeeFixed(digitsOnly(e.target.value))}
+            onValueChange={(v) => setFeeFixed(v)}
           />
         </FormField>
-        <FormField label="Minimum order (Rp)" hint="Smaller orders do not see it." htmlFor="pay-min">
-          <Input
-            id="pay-min"
-            inputMode="numeric"
-            inputClassName="tabular-nums"
-            value={minAmount}
-            placeholder="0"
-            onChange={(e) => setMinAmount(digitsOnly(e.target.value))}
-          />
+        <FormField label="Minimum order" hint="Smaller orders do not see it." htmlFor="pay-min">
+          <MoneyInput id="pay-min" value={minAmount} placeholder="0" onValueChange={(v) => setMinAmount(v)} />
         </FormField>
         <FormField
-          label="Maximum order (Rp)"
+          label="Maximum order"
           error={show(errors.maxAmount)}
           hint="Optional. Empty means no maximum."
           htmlFor="pay-max"
         >
-          <Input
-            id="pay-max"
-            inputMode="numeric"
-            inputClassName="tabular-nums"
-            value={maxAmount}
-            onChange={(e) => setMaxAmount(digitsOnly(e.target.value))}
-          />
+          <MoneyInput id="pay-max" value={maxAmount} onValueChange={(v) => setMaxAmount(v)} />
         </FormField>
         <p className="rounded-2xl p-3 text-sm sm:col-span-2 bg-surface-2">
           On a {fmtIdr(SAMPLE_ORDER)} order the gateway keeps{' '}
@@ -253,23 +238,17 @@ function PaymentTypeForm({
             onChange={(e) => setInstructions(e.target.value)}
           />
         </FormField>
-        <label className="gap-3 rounded-2xl p-3 sm:col-span-2 flex items-center justify-between bg-surface-2">
-          <span className="min-w-0">
-            <span className="text-sm font-medium block">On at checkout</span>
-            <span className="text-xs block text-muted">
-              {offBlocker ?? 'Shoppers can pick it when the order fits its limits.'}
-            </span>
-          </span>
-          <Switch
-            checked={offBlocker ? true : enabled}
-            disabled={!!offBlocker}
-            onCheckedChange={setEnabled}
-            aria-label="On at checkout"
-          />
-        </label>
+        <SwitchField
+          className="sm:col-span-2"
+          label="On at checkout"
+          description={offBlocker ?? 'Shoppers can pick it when the order fits its limits.'}
+          checked={offBlocker ? true : enabled}
+          disabled={!!offBlocker}
+          onCheckedChange={setEnabled}
+        />
       </div>
       <DialogFooter>
-        <Button type="button" variant="outline" onClick={() => onDone(null)}>
+        <Button type="button" variant="ghost" onClick={() => onDone(null)}>
           Cancel
         </Button>
         <Button type="submit">{editing ? 'Save payment type' : 'Create payment type'}</Button>

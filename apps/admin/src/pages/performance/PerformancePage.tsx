@@ -35,6 +35,7 @@ import { HandCoins, PieChart, ShoppingBag, Wallet } from 'lucide-react'
 import { useMemo } from 'react'
 import { useNavigate } from 'react-router'
 import { paths } from '../../components/links'
+import { SERIES } from '../../lib/brand'
 import { useHistoryState, useTableHistory } from '../../lib/history-state'
 import { useNow, useScoped } from '../../state/scoped'
 import { storeAddress } from '../../lib/storefront'
@@ -42,12 +43,12 @@ import { storeAddress } from '../../lib/storefront'
 const WINDOWS = ['7', '30', '90'] as const
 type Window = (typeof WINDOWS)[number]
 const KINDS = Object.keys(SELLER_KIND_LABEL) as SellerKind[]
-/** Categorical order from the chart rules: ink, info, accent, warning. */
+/** Categorical order from the chart rules: ink, red, soft blue, grey. */
 const KIND_COLOR: Record<SellerKind, string> = {
-  sales: 'var(--color-ink)',
-  agent: 'var(--color-info)',
-  reseller: 'var(--color-accent)',
-  affiliate: 'var(--color-warning)',
+  sales: SERIES[0].color,
+  reseller: SERIES[1].color,
+  agent: SERIES[2].color,
+  affiliate: SERIES[3].color,
 }
 const LEADERS = 8
 
@@ -64,7 +65,15 @@ export function PerformancePage() {
   const days = Number(range)
 
   const rows = useMemo<Row[]>(() => {
-    const perf = sellerPerformance(s.sellers, s.facts.salesDays, s.facts.sellerBuyers, s.traffic, s.leads, days, now)
+    const perf = sellerPerformance(
+      s.sellers,
+      s.facts.salesDays,
+      s.facts.sellerBuyers,
+      s.traffic,
+      s.leads,
+      days,
+      now,
+    )
     return s.sellers.map((seller) => ({ ...perf.get(seller.id)!, seller }))
   }, [s.sellers, s.facts, s.traffic, s.leads, days, now])
 
@@ -161,8 +170,8 @@ export function PerformancePage() {
       />
       <div className="space-y-4">
         <Banner tone="info" title="How attribution works">
-          Orders from {storeAddress(s.tenant)}/{exampleSlug} or any link with ?ref={exampleSlug} count for that
-          seller. Commission is the seller&apos;s rate on that revenue, after refunds.
+          Orders from {storeAddress(s.tenant)}/{exampleSlug} or any link with ?ref={exampleSlug} count for
+          that seller. Commission is the seller&apos;s rate on that revenue, after refunds.
         </Banner>
 
         <div className="gap-3 sm:gap-4 md:grid-cols-4 grid grid-cols-2">

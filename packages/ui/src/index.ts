@@ -1,6 +1,6 @@
 // lib
 export { cn } from './lib/cn'
-export { AVATAR_PALETTE } from './lib/palette'
+export { AVATAR_PALETTE, AVATAR_PAIRS } from './lib/palette'
 export { useMediaQuery, useIsPhone } from './lib/use-media-query'
 export { useElementSize } from './lib/use-element-size'
 export { useLazyList, type LazyList } from './lib/use-lazy-list'
@@ -35,11 +35,14 @@ export {
 
 // form controls
 export { Input, type InputProps } from './components/input'
+export { NumberInput, MoneyInput, groupDigits, type NumberInputProps } from './components/number-input'
 export { Textarea, type TextareaProps } from './components/textarea'
 export { FormField, type FormFieldProps } from './components/form-field'
+export { FormSection, type FormSectionProps } from './components/form-section'
+export { Checkbox, type CheckboxProps } from './components/checkbox'
 export { NativeSelect, type NativeSelectProps } from './components/native-select'
 export { Combobox, MultiCombobox, type ComboboxProps, type MultiComboboxProps } from './components/combobox'
-export { Switch, type SwitchProps } from './components/switch'
+export { Switch, SwitchField, type SwitchProps, type SwitchFieldProps } from './components/switch'
 export {
   SegmentedControl,
   type SegmentedControlProps,
@@ -114,6 +117,13 @@ export { Toaster, toast, type ToastOptions } from './components/toast'
 export { Spinner } from './components/Spinner'
 
 // shell
+export {
+  SetupFrame,
+  StepShell,
+  type SetupFrameProps,
+  type SetupStep,
+  type StepShellProps,
+} from './components/setup-frame'
 export {
   Rail,
   RailItem,

@@ -14,7 +14,7 @@ import {
 } from '@rc/fixtures'
 import type { Order, OrderReturn, ReturnReason } from '@rc/types'
 import { RETURN_REASON_LABEL } from '@rc/types'
-import { ConfirmDialog, FormField, Input, NativeSelect, Switch, Textarea, toast } from '@rc/ui'
+import { ConfirmDialog, FormField, Input, MoneyInput, NativeSelect, Switch, Textarea, toast } from '@rc/ui'
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { paths } from '../../components/links'
@@ -290,13 +290,11 @@ function RefundForm({ ret, order, onOpenChange }: Omit<Open, 'open'> & { ret: Or
           error={invalid && amount ? `Enter an amount between Rp 1 and ${fmtIdr(cap)}.` : undefined}
           htmlFor="return-refund-amount"
         >
-          <Input
+          <MoneyInput
             id="return-refund-amount"
             variant="soft"
-            inputMode="numeric"
-            inputClassName="tabular-nums"
             value={amount}
-            onChange={(e) => setAmount(e.target.value.replace(/[^\d]/g, ''))}
+            onValueChange={(v) => setAmount(v)}
           />
         </FormField>
         {brandPays ? (
@@ -305,13 +303,11 @@ function RefundForm({ ret, order, onOpenChange }: Omit<Open, 'open'> & { ret: Or
             hint="Optional. The store pays return shipping for this reason (PP 80/2019 Pasal 69), so add what the shopper paid the courier."
             htmlFor="return-refund-shipping"
           >
-            <Input
+            <MoneyInput
               id="return-refund-shipping"
               variant="soft"
-              inputMode="numeric"
-              inputClassName="tabular-nums"
               value={shipping}
-              onChange={(e) => setShipping(e.target.value.replace(/[^\d]/g, ''))}
+              onValueChange={(v) => setShipping(v)}
             />
           </FormField>
         ) : (

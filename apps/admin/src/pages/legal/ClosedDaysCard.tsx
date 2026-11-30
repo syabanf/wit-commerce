@@ -15,6 +15,7 @@ import { X } from 'lucide-react'
 import { useState } from 'react'
 import { useAuth } from '../../auth/auth'
 import { usePublicHolidays } from '../../lib/holidays'
+import { LeaveGuard } from '../../components/LeaveGuard'
 import { useScoped } from '../../state/scoped'
 
 const dateLabel = (date: string) => fmtDate(toMs(`${date}T00:00:00+07:00`))
@@ -59,6 +60,7 @@ export function ClosedDaysCard() {
 
   return (
     <Card>
+      <LeaveGuard when={canManage && dirty} what="the closed days" />
       <CardHeader>
         <CardTitle>Closed days</CardTitle>
         <CardDescription>
@@ -72,13 +74,13 @@ export function ClosedDaysCard() {
             {next.map((d) => (
               <li
                 key={d}
-                className="gap-1 pl-3 pr-1 py-1 text-sm flex items-center rounded-full bg-surface-2"
+                className="gap-1 pl-3 pr-0.5 py-0.5 text-sm flex items-center rounded-full bg-surface-2"
               >
                 <span className={d < today ? 'text-muted' : undefined}>{dateLabel(d)}</span>
                 {canManage && (
                   <button
                     type="button"
-                    className="size-6 hover:bg-black/5 inline-flex items-center justify-center rounded-full"
+                    className="size-8 hover:bg-black/5 inline-flex items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none"
                     aria-label={`Remove ${dateLabel(d)}`}
                     onClick={() => setDays((all) => all.filter((x) => x !== d))}
                   >

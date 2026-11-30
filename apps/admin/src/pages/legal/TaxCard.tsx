@@ -20,12 +20,13 @@ import {
   FormField,
   Input,
   NativeSelect,
-  Switch,
+  SwitchField,
   toast,
 } from '@rc/ui'
 import { Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { useAuth } from '../../auth/auth'
+import { LeaveGuard } from '../../components/LeaveGuard'
 import { useScoped } from '../../state/scoped'
 
 interface Draft {
@@ -110,6 +111,7 @@ export function TaxCard() {
 
   return (
     <Card>
+      <LeaveGuard when={canManage && dirty} what="the tax settings" />
       <CardHeader>
         <div className="gap-2 flex flex-wrap items-center justify-between">
           <CardTitle>Tax (PPN)</CardTitle>
@@ -122,23 +124,18 @@ export function TaxCard() {
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <label className="gap-3 rounded-2xl px-4 py-3 flex items-center justify-between bg-surface-2">
-          <span className="text-sm">
-            <span className="font-medium block">Registered as PKP</span>
-            <span className="text-muted">
-              {s.tenant.legal?.npwp
-                ? `NPWP ${s.tenant.legal.npwp}`
-                : 'Add the NPWP in the seller identity first.'}
-            </span>
-          </span>
-          <Switch
-            aria-label="Registered as PKP"
-            checked={draft.pkp}
-            disabled={!canManage}
-            onCheckedChange={(pkp) => set({ pkp })}
-          />
-        </label>
-        <div className="gap-4 md:grid-cols-2 grid grid-cols-1">
+        <SwitchField
+          label="Registered as PKP"
+          description={
+            s.tenant.legal?.npwp
+              ? `NPWP ${s.tenant.legal.npwp}`
+              : 'Add the NPWP in the seller identity first.'
+          }
+          checked={draft.pkp}
+          disabled={!canManage}
+          onCheckedChange={(pkp) => set({ pkp })}
+        />
+        <div className="gap-4 sm:grid-cols-2 grid grid-cols-1">
           <FormField label="Catalog prices" hint="Including PPN keeps what shoppers pay today.">
             <NativeSelect
               variant="soft"

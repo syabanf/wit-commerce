@@ -6,7 +6,7 @@ import { Button } from './button'
 type BannerTone = 'info' | 'warning' | 'danger' | 'success' | 'neutral'
 
 const tones: Record<BannerTone, { box: string; tile: string; icon: ReactNode }> = {
-  info: { box: 'bg-info-soft', tile: 'bg-card text-info', icon: <Info /> },
+  info: { box: 'bg-info-soft', tile: 'bg-card text-info-text', icon: <Info /> },
   warning: { box: 'bg-warning-soft', tile: 'bg-card text-warning', icon: <TriangleAlert /> },
   danger: { box: 'bg-danger-soft', tile: 'bg-card text-danger', icon: <CircleAlert /> },
   success: { box: 'bg-success-soft', tile: 'bg-card text-success', icon: <CircleCheck /> },

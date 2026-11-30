@@ -102,7 +102,7 @@ export function TimelineCard({
                           className={cn(
                             'size-9 [&_svg]:size-4 relative flex shrink-0 items-center justify-center rounded-full ring-4 ring-card',
                             isNote
-                              ? 'bg-info-soft text-info'
+                              ? 'bg-info-soft text-info-text'
                               : e.kind === 'checkout_abandoned'
                                 ? 'bg-accent-soft text-accent'
                                 : e.kind === 'purchase'

@@ -11,8 +11,10 @@ import {
   DialogTitle,
   FormField,
   Input,
+  MoneyInput,
   SegmentedControl,
   Switch,
+  SwitchField,
 } from '@rc/ui'
 import { Plus, X } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
@@ -162,15 +164,13 @@ function ModifierForm({
               />
             </FormField>
           )}
-          <label className="gap-3 rounded-2xl p-3 sm:col-span-2 flex items-center justify-between bg-surface-2">
-            <span className="min-w-0">
-              <span className="text-sm font-medium block">Required</span>
-              <span className="text-xs block text-muted">
-                Checkout waits until the shopper picks an option.
-              </span>
-            </span>
-            <Switch checked={required} onCheckedChange={setRequired} aria-label="Required" />
-          </label>
+          <SwitchField
+            className="sm:col-span-2"
+            label="Required"
+            description="Checkout waits until the shopper picks an option."
+            checked={required}
+            onCheckedChange={setRequired}
+          />
         </div>
 
         <div>
@@ -188,13 +188,11 @@ function ModifierForm({
                     onChange={(e) => setOption(o.id, { name: e.target.value })}
                     placeholder={i === 0 ? 'Gift box and card' : 'Option name'}
                   />
-                  <Input
+                  <MoneyInput
                     variant="soft"
                     aria-label={`Option ${i + 1} extra price`}
-                    inputMode="numeric"
-                    inputClassName="tabular-nums"
                     value={o.price}
-                    onChange={(e) => setOption(o.id, { price: e.target.value.replace(/[^\d]/g, '') })}
+                    onValueChange={(v) => setOption(o.id, { price: v })}
                     placeholder="Free"
                   />
                   <Button
@@ -255,7 +253,7 @@ function ModifierForm({
         </FormField>
       </div>
       <DialogFooter>
-        <Button type="button" variant="outline" onClick={() => onDone(null)}>
+        <Button type="button" variant="ghost" onClick={() => onDone(null)}>
           Cancel
         </Button>
         <Button type="submit">{editing ? 'Save group' : 'Create group'}</Button>

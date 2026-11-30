@@ -5,6 +5,7 @@ import {
   Combobox,
   FormField,
   Input,
+  MoneyInput,
   Sheet,
   SheetBody,
   SheetContent,
@@ -136,15 +137,12 @@ export function QuickAddProduct({ onClose }: { onClose: () => void }) {
               />
             </FormField>
             <FormField label="Price" required htmlFor="quick-price" error={show(errors.price)}>
-              <Input
+              <MoneyInput
                 id="quick-price"
                 variant="soft"
-                inputMode="numeric"
-                inputClassName="tabular-nums"
-                leftIcon={<span className="text-sm font-medium">Rp</span>}
-                value={amount ? fmtIdr(amount).replace(/^Rp\s*/, '') : ''}
+                value={price}
                 placeholder="25.000"
-                onChange={(e) => setPrice(digits(e.target.value))}
+                onValueChange={setPrice}
               />
             </FormField>
             <FormField label="Photo" htmlFor="quick-photo">
@@ -204,7 +202,7 @@ export function QuickAddProduct({ onClose }: { onClose: () => void }) {
             </FormField>
           </SheetBody>
           <SheetFooter>
-            <Button type="button" variant="outline" onClick={onClose}>
+            <Button type="button" variant="ghost" onClick={onClose}>
               Cancel
             </Button>
             <Button type="submit" loading={busy}>

@@ -1,7 +1,7 @@
 import { dayKey, fmtIdr, nowMs, returnRefundProofBlocker } from '@rc/fixtures'
 import type { CancelReason, Order } from '@rc/types'
 import { CANCEL_REASON_LABEL, COURIER_LABEL } from '@rc/types'
-import { ConfirmDialog, FormField, Input, NativeSelect, Textarea, toast } from '@rc/ui'
+import { ConfirmDialog, FormField, Input, MoneyInput, NativeSelect, Textarea, toast } from '@rc/ui'
 import { useState } from 'react'
 import { useScoped } from '../../state/scoped'
 
@@ -98,7 +98,9 @@ function CancelForm({ order, onOpenChange }: Omit<DialogProps, 'open'>) {
               description: paid ? 'See the cancellation refund on the order.' : 'Stock released.',
             }),
           )
-          .catch((err: unknown) => toast('Not cancelled', { tone: 'danger', description: (err as Error).message }))
+          .catch((err: unknown) =>
+            toast('Not cancelled', { tone: 'danger', description: (err as Error).message }),
+          )
         onOpenChange(false)
       }}
     >
@@ -189,14 +191,7 @@ function RefundForm({ order, onOpenChange }: Omit<DialogProps, 'open'>) {
           error={invalid && amount ? `Enter an amount between Rp 1 and ${fmtIdr(left)}.` : undefined}
           htmlFor="refund-amount"
         >
-          <Input
-            id="refund-amount"
-            variant="soft"
-            inputMode="numeric"
-            inputClassName="tabular-nums"
-            value={amount}
-            onChange={(e) => setAmount(e.target.value.replace(/[^\d]/g, ''))}
-          />
+          <MoneyInput id="refund-amount" variant="soft" value={amount} onValueChange={(v) => setAmount(v)} />
         </FormField>
         <FormField label="Reason" hint="Optional" htmlFor="refund-note">
           <Textarea

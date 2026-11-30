@@ -1,4 +1,13 @@
-import { Children, isValidElement, type ComponentProps, type ReactNode, useCallback } from 'react'
+import {
+  Children,
+  isValidElement,
+  type ComponentProps,
+  type MouseEvent,
+  type ReactNode,
+  useCallback,
+  useRef,
+  useState,
+} from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { LoaderCircle } from 'lucide-react'
 import { Slot } from 'radix-ui'
@@ -34,7 +43,15 @@ export const buttonVariants = cva(
 )
 
 export type ButtonProps = ComponentProps<'button'> &
-  VariantProps<typeof buttonVariants> & { asChild?: boolean; loading?: boolean }
+  VariantProps<typeof buttonVariants> & {
+    asChild?: boolean
+    loading?: boolean
+    /**
+     * Ignore clicks while the promise `onClick` returns is still running, and show `loading` meanwhile.
+     * For wizard Next, submits that call the server, Approve and the like.
+     */
+    singleFlight?: boolean
+  }
 
 function isIcon(node: ReactNode): boolean {
   return isValidElement(node) && (typeof node.type !== 'string' || node.type === 'svg')
@@ -55,11 +72,34 @@ export function Button({
   size,
   asChild = false,
   loading = false,
+  singleFlight = false,
   disabled,
   children,
   ref,
+  onClick,
   ...props
 }: ButtonProps) {
+  const [running, setRunning] = useState(false)
+  const inFlight = useRef(false)
+  const handleClick = singleFlight
+    ? (event: MouseEvent<HTMLButtonElement>) => {
+        if (inFlight.current) {
+          event.preventDefault()
+          return
+        }
+        const result = (onClick as ((e: MouseEvent<HTMLButtonElement>) => unknown) | undefined)?.(event)
+        if (!(result instanceof Promise)) return
+        inFlight.current = true
+        setRunning(true)
+        void result
+          .catch(() => undefined)
+          .finally(() => {
+            inFlight.current = false
+            setRunning(false)
+          })
+      }
+    : onClick
+  const busy = loading || running
   const classes = cn(buttonVariants({ variant, size }), className)
   // The primary call to action follows a fine pointer; small buttons in rows and toolbars stay put.
   const magneticRef = useMagnetic((variant ?? 'primary') === 'primary' && size !== 'sm' && !asChild)
@@ -78,7 +118,7 @@ export function Button({
   )
   if (asChild) {
     return (
-      <Slot.Root ref={ref} className={classes} {...props}>
+      <Slot.Root ref={ref} className={classes} onClick={onClick} {...props}>
         {children}
       </Slot.Root>
     )
@@ -87,11 +127,12 @@ export function Button({
     <button
       ref={setRef}
       className={classes}
-      disabled={disabled || loading}
-      aria-busy={loading || undefined}
+      disabled={disabled || busy}
+      aria-busy={busy || undefined}
+      onClick={handleClick}
       {...props}
     >
-      {loading ? withSpinner(children) : children}
+      {busy ? withSpinner(children) : children}
     </button>
   )
 }

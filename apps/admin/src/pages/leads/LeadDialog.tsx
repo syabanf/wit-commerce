@@ -11,6 +11,7 @@ import {
   DialogTitle,
   FormField,
   Input,
+  MoneyInput,
   NativeSelect,
   Textarea,
   toast,
@@ -172,18 +173,16 @@ function LeadForm({ editing, onClose }: { editing: Lead | null; onClose: () => v
           />
         </FormField>
         <FormField
-          label="Deal value (Rp)"
+          label="Deal value"
           htmlFor="lead-value"
           error={show(errors.value)}
           hint={value > 0 ? fmtIdr(value) : 'Needed before the lead can be marked won.'}
         >
-          <Input
+          <MoneyInput
             id="lead-value"
-            inputMode="numeric"
-            inputClassName="tabular-nums"
             value={draft.value}
             placeholder="0"
-            onChange={(e) => set({ value: e.target.value.replace(/[^\d]/g, '') })}
+            onValueChange={(v) => set({ value: v })}
           />
         </FormField>
         <FormField label="Seller" htmlFor="lead-seller" className="sm:col-span-2">
@@ -206,7 +205,7 @@ function LeadForm({ editing, onClose }: { editing: Lead | null; onClose: () => v
         </FormField>
       </div>
       <DialogFooter>
-        <Button type="button" variant="outline" onClick={onClose}>
+        <Button type="button" variant="ghost" onClick={onClose}>
           Cancel
         </Button>
         <Button type="submit">{editing ? 'Save changes' : 'Add lead'}</Button>

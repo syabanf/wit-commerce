@@ -60,10 +60,17 @@ export function DialogHeader({ className, ...props }: ComponentProps<'div'>) {
   return <div className={cn('mb-4 gap-1 pr-6 flex flex-col', className)} {...props} />
 }
 
+/**
+ * Cancel and the primary action. It sticks to the bottom of the dialog while a long form scrolls,
+ * so the verb stays in reach; the negative margins meet the dialog's p-6 edges.
+ */
 export function DialogFooter({ className, ...props }: ComponentProps<'div'>) {
   return (
     <div
-      className={cn('mt-6 gap-2 sm:flex-row sm:justify-end flex flex-col-reverse', className)}
+      className={cn(
+        '-bottom-6 -mx-6 -mb-6 mt-6 gap-2 px-6 py-4 sm:flex-row sm:justify-end backdrop-blur sticky z-10 flex flex-col-reverse border-t border-border bg-card/95',
+        className,
+      )}
       {...props}
     />
   )

@@ -78,7 +78,7 @@ function PasswordForm({
           />
         </FormField>
       </div>
-      <DialogFooter className="mt-6">
+      <DialogFooter>
         <Button type="button" variant="ghost" onClick={onClose}>
           Cancel
         </Button>

@@ -11,6 +11,7 @@ import {
   DialogTitle,
   FormField,
   Input,
+  MoneyInput,
   Textarea,
 } from '@rc/ui'
 import { type FormEvent, useState } from 'react'
@@ -213,14 +214,12 @@ function CampaignForm({
             onChange={(pageId) => set({ pageId })}
           />
         </FormField>
-        <FormField label="Budget (Rp)" htmlFor="cmp-budget" error={show(errors.budget)} hint="Used for ROI.">
-          <Input
+        <FormField label="Budget" htmlFor="cmp-budget" error={show(errors.budget)} hint="Used for ROI.">
+          <MoneyInput
             id="cmp-budget"
-            inputMode="numeric"
-            inputClassName="tabular-nums"
             value={draft.budget}
-            placeholder="15000000"
-            onChange={(e) => set({ budget: e.target.value.replace(/[^\d]/g, '') })}
+            placeholder="15.000.000"
+            onValueChange={(v) => set({ budget: v })}
           />
         </FormField>
         <FormField label="Start date" required htmlFor="cmp-start" error={show(errors.start)}>
@@ -237,7 +236,7 @@ function CampaignForm({
       </div>
 
       <DialogFooter>
-        <Button type="button" variant="outline" onClick={() => onDone(null)}>
+        <Button type="button" variant="ghost" onClick={() => onDone(null)}>
           Cancel
         </Button>
         <Button type="submit">{editing ? 'Save changes' : 'Create draft'}</Button>

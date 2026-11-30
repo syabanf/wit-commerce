@@ -208,7 +208,10 @@ export function ProductImportPage() {
     return (
       <>
         <PageHeader title="Import products" description="Create and update products from a CSV file." />
-        <Banner tone="warning" title={HTTP ? 'Ask someone who manages products' : 'This console runs without the API'}>
+        <Banner
+          tone="warning"
+          title={HTTP ? 'Ask someone who manages products' : 'This console runs without the API'}
+        >
           {HTTP
             ? 'Only people who manage products import them.'
             : 'Imports run on the server. Build the console with VITE_API_URL to use them.'}
@@ -232,18 +235,18 @@ export function ProductImportPage() {
           <CardHeader>
             <CardTitle>1. Choose a file</CardTitle>
             <CardDescription>
-              CSV in UTF-8, comma or semicolon, at most 5 MB and {fmtNumber(MAX_ROWS)} rows. Blank cells keep what
-              a product has. Stock columns set the on-hand count per warehouse.
+              CSV in UTF-8, comma or semicolon, at most 5 MB and {fmtNumber(MAX_ROWS)} rows. Blank cells keep
+              what a product has. Stock columns set the on-hand count per warehouse.
             </CardDescription>
           </CardHeader>
           <div className="gap-2 px-5 pb-5 flex flex-wrap items-center justify-between">
-            <label className="gap-2 flex min-w-0 items-center">
+            <label className="gap-2 min-w-0 flex items-center">
               <span className="sr-only">CSV file</span>
               <input
                 type="file"
                 accept=".csv,text/csv"
                 onChange={(e) => void pick(e)}
-                className="text-sm min-w-0 max-w-full file:mr-3 file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white"
+                className="text-sm min-w-0 file:mr-3 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white max-w-full file:rounded-full file:border-0 file:bg-ink"
               />
             </label>
             <div className="gap-2 flex flex-wrap">
@@ -258,8 +261,9 @@ export function ProductImportPage() {
             </div>
           </div>
           {picked && (
-            <p className="px-5 pb-5 text-sm text-muted break-words">
-              {picked.name}: {plural(picked.rows, 'row')}, {picked.delimiter === ';' ? 'semicolon' : 'comma'} separated.
+            <p className="px-5 pb-5 text-sm break-words text-muted">
+              {picked.name}: {plural(picked.rows, 'row')}, {picked.delimiter === ';' ? 'semicolon' : 'comma'}{' '}
+              separated.
             </p>
           )}
         </Card>
@@ -275,18 +279,24 @@ export function ProductImportPage() {
             <CardHeader>
               <CardTitle>2. Match the columns</CardTitle>
               <CardDescription>
-                Pick the field each column fills. Handle and SKU are required; columns set to Ignore are skipped.
+                Pick the field each column fills. Handle and SKU are required; columns set to Ignore are
+                skipped.
               </CardDescription>
             </CardHeader>
             <ul className="px-5 pb-4 gap-2 grid grid-cols-1">
-              {picked.headers.map((h) => (
+              {picked.headers.map((h, i) => (
                 <li
                   key={h}
-                  className="gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] grid grid-cols-1 items-center"
+                  className="gap-2 rounded-2xl p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] grid grid-cols-1 items-center bg-surface-2"
                 >
-                  <span className="text-sm font-medium font-mono break-all">{h}</span>
+                  <label htmlFor={`import-col-${i}`} className="min-w-0">
+                    <span className="font-semibold tracking-wider block text-[0.6875rem] text-muted uppercase">
+                      Column
+                    </span>
+                    <span className="text-sm font-medium block font-mono break-all">{h}</span>
+                  </label>
                   <Combobox
-                    aria-label={`Field for ${h}`}
+                    id={`import-col-${i}`}
                     items={[{ id: IGNORE, label: 'Ignore this column' }, ...fields]}
                     getKey={(f) => f.id || 'ignore'}
                     getLabel={(f) => f.label}
@@ -307,7 +317,11 @@ export function ProductImportPage() {
                     ? `The file has more than ${fmtNumber(MAX_ROWS)} rows. Split it.`
                     : 'Nothing changes until you apply.'}
               </p>
-              <Button disabled={missing.length > 0 || tooMany} loading={busy === 'check'} onClick={() => void check()}>
+              <Button
+                disabled={missing.length > 0 || tooMany}
+                loading={busy === 'check'}
+                onClick={() => void check()}
+              >
                 Check {plural(picked.rows, 'row')}
               </Button>
             </div>
@@ -317,10 +331,13 @@ export function ProductImportPage() {
         {plan && (
           <Card>
             <CardHeader>
-              <CardTitle>{plan.status === 'done' ? 'Import finished' : started ? '3. Applying' : '3. Review'}</CardTitle>
+              <CardTitle>
+                {plan.status === 'done' ? 'Import finished' : started ? '3. Applying' : '3. Review'}
+              </CardTitle>
               <CardDescription>
-                {plan.fileName || 'The file'}: {plural(plan.rows, 'row')}. Products apply 100 to a transaction, through
-                the same saves as the product page, and each change lands in the audit log.
+                {plan.fileName || 'The file'}: {plural(plan.rows, 'row')}. Products apply 100 to a
+                transaction, through the same saves as the product page, and each change lands in the audit
+                log.
               </CardDescription>
             </CardHeader>
             <div className="gap-3 px-5 pb-4 sm:gap-4 xl:grid-cols-4 grid grid-cols-2">
@@ -361,7 +378,9 @@ export function ProductImportPage() {
             {plan.status !== 'done' && (
               <div className="gap-2 px-5 pb-5 flex flex-wrap items-center justify-between">
                 <p className="text-sm text-muted">
-                  {plan.total === 0 ? 'No row passed the check. Fix the file and choose it again.' : 'Refused rows stay out.'}
+                  {plan.total === 0
+                    ? 'No row passed the check. Fix the file and choose it again.'
+                    : 'Refused rows stay out.'}
                 </p>
                 <Button disabled={plan.total === 0} loading={busy === 'apply'} onClick={() => void apply()}>
                   {started ? 'Resume' : `Apply ${plural(plan.total, 'product')}`}
@@ -400,10 +419,10 @@ function Issues({ issues }: { issues: ProductImportIssue[] }) {
             {issues.slice(0, ISSUES_SHOWN).map((i, n) => (
               <tr key={n}>
                 <td className={`${cell} tabular-nums`}>{i.line || 'File'}</td>
-                <td className={`${cell} font-mono text-xs whitespace-nowrap`}>
+                <td className={`${cell} text-xs font-mono whitespace-nowrap`}>
                   {[i.handle, i.sku].filter(Boolean).join(' / ')}
                 </td>
-                <td className={`${cell} font-mono text-xs`}>{i.column}</td>
+                <td className={`${cell} text-xs font-mono`}>{i.column}</td>
                 <td className={`${cell} min-w-56`}>{i.message}</td>
               </tr>
             ))}

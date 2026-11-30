@@ -2,7 +2,7 @@ import type { Tenant, User } from '@rc/types'
 import { ROLE_LABEL } from '@rc/types'
 import { ApiError } from '@rc/api'
 import { Avatar, Banner, Button, Card, FormField, Input } from '@rc/ui'
-import { ArrowRight, Lock, Mail, Palette, ShoppingBag, UsersRound } from 'lucide-react'
+import { ArrowRight, Eye, EyeOff, Lock, Mail, Palette, ShoppingBag, UsersRound } from 'lucide-react'
 import { type FormEvent, useEffect, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../../auth/auth'
@@ -58,8 +58,11 @@ export function LoginPage() {
   const location = useLocation()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  // Field errors show after the first press of Sign in; a refusal from the server goes in the banner.
+  const [tried, setTried] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
   const from = (location.state as { from?: string } | null)?.from ?? '/'
   if (user) {
     // Signing in from another tab still counts as entering the console here.
@@ -81,15 +84,21 @@ export function LoginPage() {
     else navigate(from, { replace: true })
   }
 
+  const match = users.find((u) => u.email.toLowerCase() === email.trim().toLowerCase()) ?? null
+  const fieldErrors = {
+    email: !email.trim()
+      ? 'Enter your email.'
+      : !HTTP && !match
+        ? 'Use the email of one of the demo accounts below. Any password works.'
+        : undefined,
+    password: HTTP && !password ? 'Enter your password.' : undefined,
+  }
+
   const submit = (e: FormEvent) => {
     e.preventDefault()
-    const match = users.find((u) => u.email.toLowerCase() === email.trim().toLowerCase()) ?? null
-    if (HTTP ? !email.trim() || !password : !match) {
-      setError(
-        HTTP ? 'Enter your email and password.' : 'Use one of the demo accounts below. Any password works.',
-      )
-      return
-    }
+    setTried(true)
+    setError('')
+    if (fieldErrors.email || fieldErrors.password) return
     void enter(match, email, password)
   }
 
@@ -104,7 +113,7 @@ export function LoginPage() {
           style={{ background: GLOW }}
         />
       </div>
-      <div className="max-w-5xl gap-4 lg:grid-cols-[minmax(0,1fr)_1.1fr] relative mx-auto grid w-full grid-cols-1">
+      <main className="max-w-5xl gap-4 lg:grid-cols-[minmax(0,1fr)_1.1fr] relative mx-auto grid w-full grid-cols-1">
         <Card variant="ink" className="gap-10 p-8 flex flex-col justify-between">
           <div>
             <WitCommerce onDark className="text-lg" />
@@ -158,8 +167,18 @@ export function LoginPage() {
               Sign in again to continue where you left off.
             </Banner>
           )}
+          {error && (
+            <Banner tone="danger" title="We could not sign you in" className="mt-6">
+              {error}
+            </Banner>
+          )}
           <form onSubmit={submit} noValidate className="mt-6 gap-4 grid grid-cols-1">
-            <FormField label="Email" htmlFor="login-email" error={error || undefined}>
+            <FormField
+              label="Email"
+              required
+              htmlFor="login-email"
+              error={tried ? fieldErrors.email : undefined}
+            >
               <Input
                 id="login-email"
                 type="email"
@@ -168,19 +187,37 @@ export function LoginPage() {
                 inputClassName="h-12"
                 placeholder={users.length ? 'andi@lari.co.id' : 'you@company.com'}
                 value={email}
+                autoCapitalize="none"
+                spellCheck={false}
                 onChange={(e) => setEmail(e.target.value)}
               />
             </FormField>
-            <FormField label="Password" htmlFor="login-password">
+            <FormField
+              label="Password"
+              required={HTTP}
+              htmlFor="login-password"
+              error={tried ? fieldErrors.password : undefined}
+            >
               <Input
                 id="login-password"
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 autoComplete="current-password"
                 leftIcon={<Lock />}
                 inputClassName="h-12"
                 placeholder={!HTTP ? 'Any password' : users.length ? 'The demo password' : 'Your password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                rightSlot={
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    aria-pressed={showPassword}
+                    className="size-9 flex items-center justify-center rounded-full hover:bg-surface focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none"
+                  >
+                    {showPassword ? <EyeOff /> : <Eye />}
+                  </button>
+                }
               />
             </FormField>
             <Button type="submit" size="lg" className="w-full" loading={busy}>
@@ -229,7 +266,7 @@ export function LoginPage() {
             </>
           )}
         </Card>
-      </div>
+      </main>
     </div>
   )
 }

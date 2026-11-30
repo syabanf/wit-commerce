@@ -13,7 +13,7 @@ const badgeVariants = cva(
         success: 'bg-success-soft text-success',
         warning: 'bg-warning-soft text-warning',
         danger: 'bg-danger-soft text-accent-strong',
-        info: 'bg-info-soft text-info',
+        info: 'bg-info-soft text-info-text',
         muted: 'bg-surface text-muted',
         outline: 'border border-border text-foreground',
         ink: 'bg-ink text-on-ink',

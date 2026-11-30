@@ -168,7 +168,7 @@ export function ConnectorDialog({ integration, onClose }: { integration: Integra
             )}
           </div>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose}>
+            <Button type="button" variant="ghost" onClick={onClose}>
               Cancel
             </Button>
             <Button type="submit" loading={saving} disabled={!state}>

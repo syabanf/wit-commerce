@@ -11,7 +11,9 @@ import {
   CardTitle,
   FormField,
   Input,
+  MoneyInput,
   NativeSelect,
+  NumberInput,
   PageHeader,
   toast,
 } from '@rc/ui'
@@ -229,15 +231,14 @@ function PlanCard({
       <CardContent>
         <form onSubmit={save} noValidate className="gap-3 sm:grid-cols-2 grid grid-cols-1">
           <FormField
-            label="Monthly price (Rp)"
+            label="Monthly price"
             htmlFor={`${plan.id}-price`}
             hint={`Default ${priceLabel(defaults.price)}`}
           >
-            <Input
+            <MoneyInput
               id={`${plan.id}-price`}
-              inputMode="numeric"
               value={form.price ?? ''}
-              onChange={(e) => setForm((f) => ({ ...f, price: e.target.value }))}
+              onValueChange={(price) => setForm((f) => ({ ...f, price }))}
             />
           </FormField>
           {PLAN_LIMIT_KEYS.map((key) => (
@@ -247,11 +248,10 @@ function PlanCard({
               htmlFor={`${plan.id}-${key}`}
               hint={`Default ${fmtNumber(defaults.limits[key])}`}
             >
-              <Input
+              <NumberInput
                 id={`${plan.id}-${key}`}
-                inputMode="numeric"
                 value={form[key] ?? ''}
-                onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
+                onValueChange={(v) => setForm((f) => ({ ...f, [key]: v }))}
               />
             </FormField>
           ))}

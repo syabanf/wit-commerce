@@ -284,7 +284,11 @@ function AnswerDialog({
             Download data
           </Button>
         )}
-        <FormField label="Note" htmlFor="privacy-note" hint="Kept with the request as proof of the answer.">
+        <FormField
+          label="Note"
+          htmlFor="privacy-note"
+          hint="Optional. Kept with the request as proof of the answer."
+        >
           <Textarea
             id="privacy-note"
             rows={2}
