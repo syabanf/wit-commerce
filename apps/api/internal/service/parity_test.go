@@ -618,7 +618,7 @@ func dispatch(ctx context.Context, s *service.Service, m service.Meta, raw json.
 type goldenDNS struct{}
 
 func (goldenDNS) LookupTXT(context.Context, string) ([]string, error) {
-	return []string{"wit-verify-golden"}, nil
+	return []string{"redcommerce-verify-golden"}, nil
 }
 
 func (goldenDNS) LookupCNAME(context.Context, string) (string, error) {

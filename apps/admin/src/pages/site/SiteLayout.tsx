@@ -2,7 +2,7 @@ import { cn } from '@rc/ui'
 import { Menu, X } from 'lucide-react'
 import { type KeyboardEvent, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
-import { WitCommerce } from '../../layouts/WitLogo'
+import { RedCommerceLogo } from '../../layouts/Logo'
 import { COMPANY, copyright, SITE_NAV, SOCIALS } from './company'
 import { buttonClass, OfficeList, riseAt, ConsoleLink } from './parts'
 import './site.css'
@@ -81,8 +81,8 @@ function Header() {
             scrolled ? 'border-white/80 bg-white/90 shadow-float' : 'border-white/50 bg-white/55 shadow-card',
           )}
         >
-          <Link to="/" viewTransition aria-label="WIT Commerce home" className="shrink-0 rounded-full">
-            <WitCommerce />
+          <Link to="/" viewTransition aria-label="RedCommerce home" className="shrink-0 rounded-full">
+            <RedCommerceLogo />
           </Link>
           <nav aria-label="Main" className="gap-1 lg:flex mx-auto hidden items-center">
             {SITE_NAV.map((n) => (
@@ -163,8 +163,8 @@ function MenuSheet({ onClose }: { onClose: () => void }) {
       className="inset-0 px-4 pt-3 pb-8 lg:hidden fixed z-50 flex flex-col bg-surface"
     >
       <div className="h-14 bg-white pr-2 pl-4 flex items-center justify-between rounded-full shadow-card">
-        <Link to="/" viewTransition onClick={onClose} aria-label="WIT Commerce home" className="rounded-full">
-          <WitCommerce />
+        <Link to="/" viewTransition onClick={onClose} aria-label="RedCommerce home" className="rounded-full">
+          <RedCommerceLogo />
         </Link>
         <button
           type="button"
@@ -213,7 +213,7 @@ function Footer() {
     <footer className="px-4 pb-10 sm:px-6" style={{ viewTransitionName: 'site-footer' }}>
       <div className="max-w-6xl gap-10 pt-10 text-sm md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1.6fr)] mx-auto grid border-t border-border">
         <div>
-          <WitCommerce className="text-foreground" />
+          <RedCommerceLogo className="h-7" />
           <p className="mt-3 max-w-xs text-muted">
             Built by {COMPANY.name}, {COMPANY.tagline.toLowerCase()}.
           </p>

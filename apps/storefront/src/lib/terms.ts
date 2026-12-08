@@ -77,7 +77,7 @@ export function buildTerms(tenant: Tenant, paymentTypes: PaymentType[], couriers
         contact.length
           ? `Layanan pelanggan Penjual dapat dihubungi melalui ${contact.join(' atau ')}${l.hours ? `, pada ${l.hours}` : ''}.`
           : 'Layanan pelanggan Penjual dapat dihubungi melalui formulir di halaman Bantuan & Pengaduan.',
-        'Toko ini berjalan di atas platform WIT Commerce selaku penyelenggara sistem elektronik. Penjual bertanggung jawab atas Barang, harga, pengiriman, dan layanan yang ditawarkan di toko ini.',
+        'Toko ini berjalan di atas platform RedCommerce selaku penyelenggara sistem elektronik. Penjual bertanggung jawab atas Barang, harga, pengiriman, dan layanan yang ditawarkan di toko ini.',
       ],
     },
     {

@@ -31,7 +31,7 @@ import {
 import { type ReactNode, useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router'
 import { useAuth } from '../../auth/auth'
-import { WitCommerce } from '../../layouts/WitLogo'
+import { RedCommerceLogo } from '../../layouts/Logo'
 import { HTTP, api } from '../../lib/api'
 import { SUBDOMAIN_PATTERN } from '../settings/lib'
 
@@ -173,7 +173,7 @@ function Frame({
           to="/"
           className="rounded-lg focus-visible:ring-white/60 inline-flex focus-visible:ring-2 focus-visible:outline-none"
         >
-          <WitCommerce onDark className="text-lg" />
+          <RedCommerceLogo onDark className="h-7" />
         </Link>
       }
       title="Create your store"

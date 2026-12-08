@@ -54,7 +54,7 @@ function ContactForm() {
             name="message"
             required
             rows={5}
-            placeholder="What do you sell, and what would you like WIT Commerce to do?"
+            placeholder="What do you sell, and what would you like RedCommerce to do?"
             className={`${FIELD} resize-y`}
           />
         </label>
@@ -71,15 +71,15 @@ function ContactForm() {
 
 export function ContactPage() {
   usePageMeta(
-    'Contact · WIT Commerce',
-    `Talk to the WIT Commerce team at ${CONTACT.email} or ${CONTACT.phone}, or visit an office in Bandung, Jakarta or Surabaya.`,
+    'Contact · RedCommerce',
+    `Talk to the RedCommerce team at ${CONTACT.email} or ${CONTACT.phone}, or visit an office in Bandung, Jakarta or Surabaya.`,
   )
   return (
     <>
       <PageHero
         kicker="Contact"
         title="Talk to the team"
-        lead="Tell us what you sell and how you sell it. We will show you how WIT Commerce fits."
+        lead="Tell us what you sell and how you sell it. We will show you how RedCommerce fits."
       />
       <section aria-label="Contact details and form" className="px-4 pb-20 sm:px-6">
         <div className="max-w-6xl gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] mx-auto grid">

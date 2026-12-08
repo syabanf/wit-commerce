@@ -24,8 +24,8 @@ import (
 // packages/fixtures/src/domains.ts holds the same rules for the demo.
 
 const (
-	// DomainTXTLabel is where the ownership record sits: _wit-commerce.{domain}.
-	DomainTXTLabel = "_wit-commerce"
+	// DomainTXTLabel is where the ownership record sits: _redcommerce.{domain}.
+	DomainTXTLabel = "_redcommerce"
 	// DomainMaxFailures is how many daily re-checks may fail in a row before a domain stops being served.
 	DomainMaxFailures = 3
 	// domainRecheckEvery is how often a verified domain's DNS is checked again.
@@ -115,7 +115,7 @@ func (c DomainConfig) ValidDomain(name string) error {
 func NewDomainToken() string {
 	b := make([]byte, 16)
 	_, _ = rand.Read(b)
-	return "wit-verify-" + hex.EncodeToString(b)
+	return "redcommerce-verify-" + hex.EncodeToString(b)
 }
 
 // DomainRecord is one DNS record the brand adds and, after a check, what DNS answered for it.

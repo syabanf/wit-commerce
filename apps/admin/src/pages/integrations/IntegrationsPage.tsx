@@ -232,7 +232,7 @@ export function IntegrationsPage() {
       />
       <div className="space-y-4">
         <Banner tone="neutral" title="What is connected today">
-          WIT Commerce takes payments and refunds through Midtrans. Couriers, ERPs, messaging and marketplaces
+          RedCommerce takes payments and refunds through Midtrans. Couriers, ERPs, messaging and marketplaces
           are listed so you can plan them and store their credentials; they start exchanging data in a later
           release.
         </Banner>
@@ -275,7 +275,7 @@ export function IntegrationsPage() {
           <CardHeader>
             <CardTitle>Webhook and API log</CardTitle>
             <CardDescription>
-              Requests between WIT Commerce and connected systems, newest first.
+              Requests between RedCommerce and connected systems, newest first.
             </CardDescription>
           </CardHeader>
           <TableFilters
@@ -373,7 +373,7 @@ function ConnectionCard({
   onSync: () => void
 }) {
   const [editing, setEditing] = useState(false)
-  // A provider WIT Commerce does not talk to yet shows no health, counts or sync: those are examples.
+  // A provider RedCommerce does not talk to yet shows no health, counts or sync: those are examples.
   const live = LIVE_INTEGRATIONS.includes(i.provider)
   return (
     <Card id={`integration-${i.id}`} className={cn('p-5 flex flex-col', focused && 'ring-2 ring-accent')}>
@@ -392,7 +392,7 @@ function ConnectionCard({
       </p>
       {!live ? (
         <p className="mt-3 text-sm text-body">
-          WIT Commerce does not exchange data with {i.provider} yet. You can store its credentials now; they
+          RedCommerce does not exchange data with {i.provider} yet. You can store its credentials now; they
           are used once the connection ships.
         </p>
       ) : (

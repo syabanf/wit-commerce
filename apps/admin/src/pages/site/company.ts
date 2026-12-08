@@ -14,7 +14,7 @@ export const CONTACT = {
   phone: '+62 22 2000 289',
   phoneHref: 'tel:+62222000289',
   hours: 'Mon-Fri 9:00-17:30, Bandung',
-  enquirySubject: 'WIT Commerce enquiry',
+  enquirySubject: 'RedCommerce enquiry',
 } as const
 
 export interface Office {

@@ -1,7 +1,7 @@
 # Compliance
 
-How WIT Commerce covers PP 80/2019 (Perdagangan Melalui Sistem Elektronik), UU 27/2022 (Pelindungan Data Pribadi) and related rules. Brands
-on WIT Commerce are the merchants (Pedagang); WIT Commerce is the platform (PPMSE). Each section names
+How RedCommerce covers PP 80/2019 (Perdagangan Melalui Sistem Elektronik), UU 27/2022 (Pelindungan Data Pribadi) and related rules. Brands
+on RedCommerce are the merchants (Pedagang); RedCommerce is the platform (PPMSE). Each section names
 the Pasal, the code that covers it, and what the brand or the operator still has to do.
 
 ## Returns and refunds
@@ -169,7 +169,7 @@ What the operator still has to do:
 
 ## Personal data
 
-Brands are the controllers of their shoppers' data; WIT Commerce processes it for them.
+Brands are the controllers of their shoppers' data; RedCommerce processes it for them.
 
 ### What the code covers
 
@@ -204,7 +204,7 @@ Brands are the controllers of their shoppers' data; WIT Commerce processes it fo
   the shopper download it from their account. Correction: edit the customer, then mark the request done.
 - Add a contact address for privacy questions to the store; the privacy page points to the store's
   customer service.
-- Keep any data it copies out of WIT Commerce (spreadsheets, chat) under the same rules.
+- Keep any data it copies out of RedCommerce (spreadsheets, chat) under the same rules.
 
 ### What the operator still has to do
 

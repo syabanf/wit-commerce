@@ -19,7 +19,7 @@ type switchDNS struct{ on *bool }
 
 func (d switchDNS) LookupTXT(context.Context, string) ([]string, error) {
 	if *d.on {
-		return []string{"wit-verify-recheck"}, nil
+		return []string{"redcommerce-verify-recheck"}, nil
 	}
 	return nil, nil
 }
@@ -44,7 +44,7 @@ func TestDailyRecheckUnverifiesAfterThreeFailures(t *testing.T) {
 	svc.Identity.Domains = identity.DomainConfig{StoreRoot: "shops.example.com", Resolver: switchDNS{&on}}
 	m := service.Meta{P: principal("usr-dewi"), At: clock.FixtureNow}
 	name := "www.teknika-store.com"
-	if _, err := svc.SetDomain(ctx, m, "ten-teknika", &name, "wit-verify-recheck"); err != nil {
+	if _, err := svc.SetDomain(ctx, m, "ten-teknika", &name, "redcommerce-verify-recheck"); err != nil {
 		t.Fatal(err)
 	}
 	if status, _, err := svc.VerifyDomain(ctx, m, "ten-teknika"); err != nil || !status.Verified {
@@ -92,7 +92,7 @@ func TestDailyRecheckUnverifiesAfterThreeFailures(t *testing.T) {
 	if got.DomainVerified || got.CustomDomain() != "" {
 		t.Errorf("three failures in a row left the domain verified: %+v", got)
 	}
-	if got.DomainToken != "wit-verify-recheck" || got.Domain == nil {
+	if got.DomainToken != "redcommerce-verify-recheck" || got.Domain == nil {
 		t.Error("an unverified domain lost its token, so the brand must start over")
 	}
 	if _, ok, _ := svc.StoreByDomain(ctx, name); ok {

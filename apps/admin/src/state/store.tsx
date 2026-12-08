@@ -49,7 +49,7 @@ const StoreContext = createContext<StoreValue | null>(null)
 
 export const STATE_KEY = 'rc.admin.state.v1'
 
-/** Holds the WIT Commerce dataset: from the API when one is configured, else in a local reducer. */
+/** Holds the RedCommerce dataset: from the API when one is configured, else in a local reducer. */
 export function AppStateProvider({ children }: { children: ReactNode }) {
   return HTTP ? (
     <ApiStateProvider>{children}</ApiStateProvider>

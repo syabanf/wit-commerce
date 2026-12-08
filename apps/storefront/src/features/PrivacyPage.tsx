@@ -56,7 +56,7 @@ export function PrivacyPage() {
       <Section title="1. Pengendali data">
         <p>
           Pengendali data pribadi Anda adalah {tenant.name}, pedagang yang menjual melalui toko {host}. Toko
-          ini berjalan di platform WIT Commerce, yang memproses data atas nama {tenant.name} sebagai prosesor
+          ini berjalan di platform RedCommerce, yang memproses data atas nama {tenant.name} sebagai prosesor
           data.
         </p>
       </Section>
@@ -124,7 +124,7 @@ export function PrivacyPage() {
 
       <Section title="5. Pihak yang memproses data dan transfer ke luar negeri">
         <ul className={list}>
-          <li>WIT Commerce menjalankan toko, basis data dan server atas nama {tenant.name}.</li>
+          <li>RedCommerce menjalankan toko, basis data dan server atas nama {tenant.name}.</li>
           <li>
             Resend (Amerika Serikat) mengirim email pesanan dan akun. Alamat email, nama dan isi email dikirim
             ke server Resend di Amerika Serikat.

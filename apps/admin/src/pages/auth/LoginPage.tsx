@@ -7,7 +7,7 @@ import { type FormEvent, useEffect, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../../auth/auth'
 import { markEntered } from '../../auth/entry'
-import { WitCommerce } from '../../layouts/WitLogo'
+import { RedCommerceLogo } from '../../layouts/Logo'
 import { DEMO_PASSWORD, HTTP, api } from '../../lib/api'
 import { useStore } from '../../state/store'
 
@@ -116,7 +116,7 @@ export function LoginPage() {
       <main className="max-w-5xl gap-4 lg:grid-cols-[minmax(0,1fr)_1.1fr] relative mx-auto grid w-full grid-cols-1">
         <Card variant="ink" className="gap-10 p-8 flex flex-col justify-between">
           <div>
-            <WitCommerce onDark className="text-lg" />
+            <RedCommerceLogo onDark className="h-7" />
             <p className="mt-1 text-xs text-on-ink-muted">Brand · Commerce · CRM</p>
           </div>
           <div>

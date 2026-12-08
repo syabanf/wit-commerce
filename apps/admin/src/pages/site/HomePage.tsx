@@ -33,7 +33,7 @@ export function PublicHome() {
 
 export function HomePage() {
   usePageMeta(
-    'WIT Commerce · Your store, live today',
+    'RedCommerce · Your store, live today',
     'Open a store on its own address, sell online and through your sales team, and run orders, stock and customers from one console.',
   )
   return (

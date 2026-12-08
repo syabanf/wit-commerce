@@ -1,4 +1,4 @@
-# Frontend conventions (WIT Commerce)
+# Frontend conventions (RedCommerce)
 
 The day-to-day summary of the WIT house style (`~/.claude/skills/wit-code-agent`) for this repo. Read it before adding a page.
 

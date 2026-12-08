@@ -69,10 +69,10 @@ func TestStoreEmailSnapshot(t *testing.T) {
 }
 
 func TestPlatformEmailSnapshot(t *testing.T) {
-	m := linkMessage(PlatformBranding("https://commerce.reddie.id"), "budi@example.com", "You are invited to WIT Commerce",
-		"An admin added you to WIT Commerce. Use this link within 7 days to choose your password.", "Choose your password",
+	m := linkMessage(PlatformBranding("https://commerce.reddie.id"), "budi@example.com", "You are invited to RedCommerce",
+		"An admin added you to RedCommerce. Use this link within 7 days to choose your password.", "Choose your password",
 		"https://commerce.reddie.id/reset-password?token=abc&invite=1")
-	for _, want := range []string{"WIT Commerce", platformColor, "token=abc&amp;invite=1"} {
+	for _, want := range []string{"RedCommerce", platformColor, "token=abc&amp;invite=1"} {
 		if !strings.Contains(m.HTML, want) {
 			t.Errorf("the HTML lacks %q", want)
 		}

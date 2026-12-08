@@ -1,4 +1,4 @@
-/* Motion for the public WIT Commerce site. Every rule stops under prefers-reduced-motion. */
+/* Motion for the public RedCommerce site. Every rule stops under prefers-reduced-motion. */
 
 /* Page transitions: React Router wraps site navigations in document.startViewTransition. */
 @keyframes site-vt-out {

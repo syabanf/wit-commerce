@@ -108,7 +108,7 @@ export interface Tenant {
   source?: 'signup'
   /** ISO 4217 codes shoppers may see estimated prices in besides rupiah. Orders stay in rupiah. */
   displayCurrencies?: string[]
-  /** The value the brand puts in a TXT record at _wit-commerce.{domain} to prove the domain is theirs. */
+  /** The value the brand puts in a TXT record at _redcommerce.{domain} to prove the domain is theirs. */
   domainToken?: string
   /** When DNS proved the custom domain. Only a domain with this time is served and linked to. */
   domainVerifiedAt?: IsoDate

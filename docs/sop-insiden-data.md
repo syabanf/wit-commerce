@@ -1,13 +1,13 @@
 # SOP Insiden Data Pribadi
 
-Prosedur ini berlaku untuk setiap dugaan kebocoran data pribadi di WIT Commerce: data pelanggan sebuah
+Prosedur ini berlaku untuk setiap dugaan kebocoran data pribadi di RedCommerce: data pelanggan sebuah
 brand, data staf, atau data yang dipegang prosesor kami (Resend, Midtrans, penyedia model AI). Dasar
 hukumnya UU Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP) Pasal 46 dan PP 80/2019
 Pasal 59 ayat (2) huruf g.
 
-Brand (Pedagang) adalah pengendali data pelanggannya. WIT Commerce adalah prosesor yang menjalankan
-toko atas nama brand. Karena itu WIT Commerce memberi tahu brand secepatnya, dan brand memberi tahu
-pelanggan serta lembaga. Jika brand meminta, WIT Commerce menyiapkan dan mengirim pemberitahuan atas nama
+Brand (Pedagang) adalah pengendali data pelanggannya. RedCommerce adalah prosesor yang menjalankan
+toko atas nama brand. Karena itu RedCommerce memberi tahu brand secepatnya, dan brand memberi tahu
+pelanggan serta lembaga. Jika brand meminta, RedCommerce menyiapkan dan mengirim pemberitahuan atas nama
 brand.
 
 Batas waktu: **3x24 jam sejak kegagalan pelindungan data diketahui** untuk pemberitahuan tertulis kepada
@@ -136,7 +136,7 @@ Kepada: {lembaga pelindungan data pribadi / Kementerian Komunikasi dan Digital}
 Perihal: Pemberitahuan kegagalan pelindungan data pribadi
 
 Pengendali data: {nama brand}, {alamat}, {kontak}
-Prosesor: WIT Commerce, {alamat}, {kontak}
+Prosesor: RedCommerce, {alamat}, {kontak}
 
 1. Data pribadi yang terungkap: {jenis data}, {jumlah subjek data}, {jumlah brand}
 2. Kapan dan bagaimana: {waktu diketahui}, {rentang waktu kejadian}, {uraian}

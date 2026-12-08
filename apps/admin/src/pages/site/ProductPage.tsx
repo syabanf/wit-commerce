@@ -113,8 +113,8 @@ const AREAS: Area[] = [
 
 export function ProductPage() {
   usePageMeta(
-    'Product · WIT Commerce',
-    'The store builder, payments, operations, customers, sales network, AI assistant and platform of WIT Commerce.',
+    'Product · RedCommerce',
+    'The store builder, payments, operations, customers, sales network, AI assistant and platform of RedCommerce.',
   )
   return (
     <>

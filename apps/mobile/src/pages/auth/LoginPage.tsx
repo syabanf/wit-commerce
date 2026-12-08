@@ -106,28 +106,17 @@ export function LoginPage() {
   return (
     <div className="max-w-md px-6 pb-10 mx-auto min-h-dvh w-full bg-surface pt-[max(env(safe-area-inset-top),4rem)]">
       <div className="gap-3 flex items-center">
-        <span className="size-11 rounded-2xl text-white flex items-center justify-center bg-ink shadow-float">
-          <svg viewBox="0 0 64 64" aria-hidden="true" className="size-7">
-            <path
-              d="M14 26h36l-3-10H17z"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="5"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M17 30v18h30V30"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <circle cx="32" cy="40" r="5" fill="var(--color-accent)" />
-          </svg>
+        <span className="size-11 rounded-2xl flex items-center justify-center bg-card shadow-float">
+          <img
+            src={`${import.meta.env.BASE_URL}redcommerce-mark.png`}
+            alt=""
+            width={240}
+            height={111}
+            className="h-4 w-auto"
+          />
         </span>
         <div>
-          <p className="font-bold leading-tight text-[15px]">WIT Commerce Seller</p>
+          <p className="font-bold leading-tight text-[15px]">RedCommerce Seller</p>
           <p className="text-xs text-muted">Your store, leads and customers</p>
         </div>
       </div>

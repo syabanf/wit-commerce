@@ -93,8 +93,8 @@ const TEAMS: Team[] = [
 
 export function SolutionsPage() {
   usePageMeta(
-    'Solutions · WIT Commerce',
-    'How WIT Commerce fits sport, beauty, industrial, food, fashion and electronics brands, and each team that runs them.',
+    'Solutions · RedCommerce',
+    'How RedCommerce fits sport, beauty, industrial, food, fashion and electronics brands, and each team that runs them.',
   )
   return (
     <>

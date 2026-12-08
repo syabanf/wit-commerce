@@ -65,7 +65,7 @@ type Tenant struct {
 	// DisplayCurrencies are the extra currencies shoppers may see estimated prices in. Stores still
 	// sell and charge in rupiah.
 	DisplayCurrencies []string `json:"displayCurrencies,omitempty"`
-	// DomainToken is the value the brand puts in a TXT record at _wit-commerce.{domain} to prove
+	// DomainToken is the value the brand puts in a TXT record at _redcommerce.{domain} to prove
 	// the domain is theirs.
 	DomainToken string `json:"domainToken,omitempty"`
 	// DomainVerifiedAt is when DNS proved the custom domain. Only a domain with this time is served

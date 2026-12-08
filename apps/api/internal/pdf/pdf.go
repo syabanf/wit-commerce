@@ -136,7 +136,7 @@ func (d *Doc) Bytes() []byte {
 	obj(fmt.Sprintf("<< /Type /Pages /Kids [%s] /Count %d >>", strings.Join(kids, " "), len(pages)))
 	obj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>")
 	obj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>")
-	obj(fmt.Sprintf("<< /Title (%s) /Producer (WIT Commerce) >>", escape(winAnsi(d.Title))))
+	obj(fmt.Sprintf("<< /Title (%s) /Producer (RedCommerce) >>", escape(winAnsi(d.Title))))
 	for i, p := range pages {
 		obj(fmt.Sprintf("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %s %s] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents %d 0 R >>",
 			num(PageWidth), num(PageHeight), firstPage+2*i+1))

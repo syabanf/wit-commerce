@@ -3,8 +3,8 @@
 import type { Tenant } from '@rc/types'
 import { DEFAULT_STORE_ROOT, subdomainHost } from './storeUrl'
 
-/** The TXT record that proves ownership sits at _wit-commerce.{domain}. */
-export const DOMAIN_TXT_LABEL = '_wit-commerce'
+/** The TXT record that proves ownership sits at _redcommerce.{domain}. */
+export const DOMAIN_TXT_LABEL = '_redcommerce'
 
 /** "tokosaya.com" for "www.tokosaya.com": one brand holds a domain with and without www. */
 export const bareDomain = (domain: string) => domain.replace(/^www\./, '')
@@ -55,7 +55,7 @@ export const domainTaken = (tenants: readonly Tenant[], tenantId: string, domain
 
 /** A new ownership token. The API issues its own; the demo makes one in the browser. */
 export const newDomainToken = () =>
-  `wit-verify-${Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('')}`
+  `redcommerce-verify-${Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('')}`
 
 /** One DNS record the brand adds, and after a check what DNS answered for it. */
 export interface DomainRecord {

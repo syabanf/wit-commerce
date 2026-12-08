@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploys WIT Commerce with Docker alone: Postgres, the API and the web server (the admin, the storefront
+# Deploys RedCommerce with Docker alone: Postgres, the API and the web server (the admin, the storefront
 # and the seller app behind nginx) from docker-compose.prod.yml. The server needs Docker, Docker Compose,
 # git, curl and openssl; no Node, pnpm or host nginx. Run it on the server from a checkout:
 #
@@ -29,7 +29,7 @@
 #   COMPOSE_NAME  commerce-prod
 #   ADMIN_EMAIL   the platform admin's email, instead of asking
 #   RESEND_API_KEY  the key for password and confirmation emails, instead of asking
-#   EMAIL_FROM    the sender, on a domain verified in Resend; WIT Commerce <noreply@your-domain> by default
+#   EMAIL_FROM    the sender, on a domain verified in Resend; RedCommerce <noreply@your-domain> by default
 #   RESET_ADMIN=1 print a new password for the platform admin
 #   DEMO_LOGIN=true  open the demo accounts to everyone; for a public demo only
 #   SKIP_PULL=1   deploy this checkout as it is
@@ -117,7 +117,7 @@ prepare_secrets() {
   STORE_ROOT_DOMAIN="$(stored STORE_ROOT_DOMAIN)"
   local domain="${PUBLIC_URL#*://}"
   domain="${domain%%/*}"
-  [ -n "$(stored EMAIL_FROM)" ] || store EMAIL_FROM "${EMAIL_FROM:-WIT Commerce <noreply@$domain>}"
+  [ -n "$(stored EMAIL_FROM)" ] || store EMAIL_FROM "${EMAIL_FROM:-RedCommerce <noreply@$domain>}"
   [ -n "$(stored DEMO_LOGIN)" ] || store DEMO_LOGIN "${DEMO_LOGIN:-false}"
   # Demo login buttons send this password, so it is compiled into the web image only when demo login
   # is on. Then it is public by design.

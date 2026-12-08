@@ -28,14 +28,14 @@ const PRINCIPLES = [
 
 export function AboutPage() {
   usePageMeta(
-    'About · WIT Commerce',
-    `WIT Commerce is built by ${COMPANY.name}, ${COMPANY.legalName}, an IT consultancy and software house since ${COMPANY.founded}.`,
+    'About · RedCommerce',
+    `RedCommerce is built by ${COMPANY.name}, ${COMPANY.legalName}, an IT consultancy and software house since ${COMPANY.founded}.`,
   )
   return (
     <>
       <PageHero
         kicker={`Built by ${COMPANY.name}`}
-        title="The team behind WIT Commerce"
+        title="The team behind RedCommerce"
         lead={`${COMPANY.name} is an IT consultancy and software house, ${COMPANY.tagline.toLowerCase()}. We have built software for businesses since ${COMPANY.founded}.`}
       />
 
@@ -52,7 +52,7 @@ export function AboutPage() {
               spreadsheet and customers in a chat app. Every change means copying data from one to the next.
             </p>
             <p>
-              We built WIT Commerce so a brand runs from one place. The look of the store, the products, the
+              We built RedCommerce so a brand runs from one place. The look of the store, the products, the
               orders and the people who buy them share one console, and each team works on its own part of it.
             </p>
           </Reveal>

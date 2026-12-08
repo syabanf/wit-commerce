@@ -1,4 +1,4 @@
-// Domain unions for WIT Commerce. Each union has a *_LABEL map beside it, and lifecycles a *_FLOW.
+// Domain unions for RedCommerce. Each union has a *_LABEL map beside it, and lifecycles a *_FLOW.
 
 export type IsoDate = string
 
@@ -739,7 +739,7 @@ export const CANCEL_REFUND_STATUS_LABEL: Record<CancelRefundStatus, string> = {
 }
 
 /**
- * Providers WIT Commerce exchanges real requests with. Every other provider in the integrations list
+ * Providers RedCommerce exchanges real requests with. Every other provider in the integrations list
  * is a plan: a brand can store its credentials, but nothing is sent yet, so its health, event counts
  * and sync are examples and the console marks it as coming soon.
  */

@@ -1,4 +1,4 @@
-# Unified WIT Commerce
+# Unified RedCommerce
 
 ## 1. Product Vision
 
@@ -21,7 +21,7 @@ Membangun platform e-Commerce seperti Shopify, tetapi sejak awal dirancang untuk
 
 Positioning:
 
-> **A Multi-Tenant WIT Commerce with Built-in CRM, Brand Governance, and Personalized Storefronts.**
+> **A Multi-Tenant RedCommerce with Built-in CRM, Brand Governance, and Personalized Storefronts.**
 
 Platform bukan hanya membantu bisnis membuat toko online.
 
@@ -981,7 +981,7 @@ Order module mendukung:
 
 CRM bukan plugin.
 
-CRM adalah salah satu core domain WIT Commerce.
+CRM adalah salah satu core domain RedCommerce.
 
 Setiap customer mempunyai:
 
@@ -1706,7 +1706,7 @@ Social Commerce
 Offline Store
        ▼
 
-WIT Commerce
+RedCommerce
 
 Product
 Inventory
@@ -2232,7 +2232,7 @@ dan bukan hanya:
 
 Tetapi:
 
-# WIT Commerce
+# RedCommerce
 
 Dengan positioning:
 

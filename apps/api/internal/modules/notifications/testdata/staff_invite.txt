@@ -1,11 +1,11 @@
-WIT Commerce
+RedCommerce
 
-You are invited to WIT Commerce
+You are invited to RedCommerce
 
-An admin added you to WIT Commerce. Use this link within 7 days to choose your password.
+An admin added you to RedCommerce. Use this link within 7 days to choose your password.
 
 Choose your password: https://commerce.reddie.id/reset-password?token=abc&invite=1
 
 If you did not ask for this, you can ignore this email.
 
-WIT Commerce · https://commerce.reddie.id
+RedCommerce · https://commerce.reddie.id

@@ -10078,7 +10078,7 @@
     "type": "tenants/setDomain",
     "tenantId": "ten-teknika",
     "domain": "localhost",
-    "token": "wit-verify-golden"
+    "token": "redcommerce-verify-golden"
    },
    "by": "usr-budi",
    "at": "2026-10-10T06:41:00+07:00",
@@ -10091,7 +10091,7 @@
     "type": "tenants/setDomain",
     "tenantId": "ten-teknika",
     "domain": "www.aruna.id",
-    "token": "wit-verify-golden"
+    "token": "redcommerce-verify-golden"
    },
    "by": "usr-budi",
    "at": "2026-10-10T07:41:00+07:00",
@@ -10104,7 +10104,7 @@
     "type": "tenants/setDomain",
     "tenantId": "ten-teknika",
     "domain": "www.teknika-store.com",
-    "token": "wit-verify-golden"
+    "token": "redcommerce-verify-golden"
    },
    "by": "usr-budi",
    "at": "2026-10-10T08:41:00+07:00",
@@ -10166,7 +10166,7 @@
        "shipping",
        "products"
       ],
-      "domainToken": "wit-verify-golden"
+      "domainToken": "redcommerce-verify-golden"
      }
     ]
    },
@@ -10238,7 +10238,7 @@
        "shipping",
        "products"
       ],
-      "domainToken": "wit-verify-golden",
+      "domainToken": "redcommerce-verify-golden",
       "domainVerifiedAt": "2026-10-10T09:41:00+07:00",
       "domainCheckedAt": "2026-10-10T09:41:00+07:00"
      }
@@ -10252,7 +10252,7 @@
     "type": "tenants/setDomain",
     "tenantId": "ten-teknika",
     "domain": "www.teknika-store.com",
-    "token": "wit-verify-golden"
+    "token": "redcommerce-verify-golden"
    },
    "by": "usr-budi",
    "at": "2026-10-10T10:41:00+07:00",
@@ -10265,7 +10265,7 @@
     "type": "tenants/setDomain",
     "tenantId": "ten-teknika",
     "domain": null,
-    "token": "wit-verify-golden"
+    "token": "redcommerce-verify-golden"
    },
    "by": "usr-budi",
    "at": "2026-10-10T11:41:00+07:00",

@@ -213,10 +213,10 @@ func (n *Notifications) SendTest(ctx context.Context, to string) EmailTestResult
 	sendCtx, cancel := context.WithTimeout(ctx, sendTimeout)
 	defer cancel()
 	body, text := Render(PlatformBranding(n.PublicURL), Email{
-		Title: "WIT Commerce test email",
-		Intro: "This test shows that WIT Commerce can send email from " + r.client.From + ".",
+		Title: "RedCommerce test email",
+		Intro: "This test shows that RedCommerce can send email from " + r.client.From + ".",
 	})
-	err := r.client.Send(sendCtx, resend.Message{To: to, Subject: "WIT Commerce test email", Text: text, HTML: body})
+	err := r.client.Send(sendCtx, resend.Message{To: to, Subject: "RedCommerce test email", Text: text, HTML: body})
 	if err == nil {
 		out.Ok = true
 		return out

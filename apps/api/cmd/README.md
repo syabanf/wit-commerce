@@ -69,7 +69,7 @@ the order page, which carries Pay now. Each row carries a dedupe key (`kind:orde
 or `order_refunded:order id:refunded total`) under a unique index, so a repeated notification or a
 retried action queues one email. Every email, staff and shopper, uses one layout
 (`modules/notifications/layout.go`): table-based, inline styles, a plain-text part, the brand's name,
-logo and primary colour on store email and WIT Commerce's on platform email. The sentences live in
+logo and primary colour on store email and RedCommerce's on platform email. The sentences live in
 `modules/notifications/shopper.go` per language; English is the only one so far.
 
 ## Sales facts window
@@ -180,7 +180,7 @@ How it runs:
    host name, a public ending, no IP address, port or `localhost`, not the platform's own hosts or any
    `*.{STORE_ROOT_DOMAIN}`) and refuses one another brand holds with 409 `DOMAIN_TAKEN`; `www.` and the
    bare name count as one. The API stores the domain unverified with a fresh token.
-2. The owner adds two records at their DNS provider: a TXT record at `_wit-commerce.{domain}` holding the
+2. The owner adds two records at their DNS provider: a TXT record at `_redcommerce.{domain}` holding the
    token, and a CNAME from the domain to `{subdomain}.{STORE_ROOT_DOMAIN}` (or to `DOMAIN_TARGET`). A
    root domain that cannot hold a CNAME may use A records to the `DOMAIN_TARGET_IPS` instead.
 3. Check DNS calls `POST /api/v1/tenants/{id}/domain/verify`. The API asks DNS (5 seconds at most) and

@@ -19,7 +19,7 @@ import { useAuth } from '../auth/auth'
 import { storeAddress } from '../lib/storefront'
 import { AreaTabs } from './AreaTabs'
 import { CreateMenu } from './CreateMenu'
-import { WitLogo } from './WitLogo'
+import { RedCommerceLogo, RedCommerceMark } from './Logo'
 import {
   AREA_HOME,
   AREA_LABEL,
@@ -70,15 +70,16 @@ export function SideRail({
             className={cn('gap-3 rounded-2xl flex items-center', expanded && 'px-1 w-full')}
             aria-label="Home"
           >
-            <span className="size-11 rounded-2xl bg-white/5 flex shrink-0 items-center justify-center">
-              <WitLogo onDark className="h-3.5" />
-            </span>
-            {expanded && (
-              <span className="min-w-0">
-                <span className="font-bold leading-tight tracking-tight block text-[0.9375rem]">
-                  Commerce
+            {expanded ? (
+              <span className="min-w-0 py-1">
+                <RedCommerceLogo onDark className="h-5" />
+                <span className="mt-1.5 block text-[0.6875rem] text-on-ink-muted">
+                  Brand · Commerce · CRM
                 </span>
-                <span className="block text-[0.6875rem] text-on-ink-muted">Brand · Commerce · CRM</span>
+              </span>
+            ) : (
+              <span className="size-11 rounded-2xl bg-white/5 flex shrink-0 items-center justify-center">
+                <RedCommerceMark className="h-4" />
               </span>
             )}
           </Link>

@@ -13,7 +13,7 @@ import (
 // Every email, staff and shopper alike, goes through one layout: a table-based page with inline
 // styles that mail clients render the same, at most 600 pixels wide so it fits a phone, with a
 // plain-text part beside it. Store emails carry the brand's name, logo and primary colour; platform
-// emails carry WIT Commerce's.
+// emails carry RedCommerce's.
 
 // Branding is whose email it is.
 type Branding struct {
@@ -32,9 +32,9 @@ type Branding struct {
 // platformColor is WIT red, the accent of the console's theme.
 const platformColor = "#ed1c24"
 
-// PlatformBranding is WIT Commerce's own, for staff email.
+// PlatformBranding is RedCommerce's own, for staff email.
 func PlatformBranding(publicURL string) Branding {
-	return Branding{Name: "WIT Commerce", Color: platformColor, HomeURL: publicURL}
+	return Branding{Name: "RedCommerce", Color: platformColor, HomeURL: publicURL}
 }
 
 var hexColor = regexp.MustCompile(`^#[0-9a-fA-F]{6}$`)

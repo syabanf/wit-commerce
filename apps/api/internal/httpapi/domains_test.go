@@ -172,11 +172,11 @@ func TestSettingADomainResetsVerification(t *testing.T) {
 	e, dns := domainEnv(t)
 	e.expect(200, "PUT", "/tenants/ten-teknika/domain", e.admin, map[string]any{"domain": "www.teknika-store.com"})
 	first := e.tenant("ten-teknika")
-	if first.DomainVerified || !strings.HasPrefix(first.DomainToken, "wit-verify-") {
+	if first.DomainVerified || !strings.HasPrefix(first.DomainToken, "redcommerce-verify-") {
 		t.Fatalf("new domain: verified %v token %q", first.DomainVerified, first.DomainToken)
 	}
 	dns.set(func(f *fakeDNS) {
-		f.txt["_wit-commerce.www.teknika-store.com"] = []string{first.DomainToken}
+		f.txt["_redcommerce.www.teknika-store.com"] = []string{first.DomainToken}
 		f.cname["www.teknika-store.com"] = "teknika.shops.example.com."
 	})
 	if !e.checkDomain(e.admin, "ten-teknika").Verified {
@@ -204,7 +204,7 @@ func TestVerifyNeedsTheTokenAndThePlatformTarget(t *testing.T) {
 	const name = "www.teknika-store.com"
 	e.expect(200, "PUT", "/tenants/ten-teknika/domain", hendra, map[string]any{"domain": name})
 	token := e.tenant("ten-teknika").DomainToken
-	txt := "_wit-commerce." + name
+	txt := "_redcommerce." + name
 
 	status := e.checkDomain(hendra, "ten-teknika")
 	if status.Verified || *status.Owned || *status.Pointed || status.Detail == "" {
@@ -212,14 +212,14 @@ func TestVerifyNeedsTheTokenAndThePlatformTarget(t *testing.T) {
 	}
 
 	dns.set(func(f *fakeDNS) {
-		f.txt[txt] = []string{"wit-verify-wrong"}
+		f.txt[txt] = []string{"redcommerce-verify-wrong"}
 		f.cname[name] = "teknika.shops.example.com."
 	})
 	status = e.checkDomain(hendra, "ten-teknika")
 	if status.Verified || *status.Owned || !*status.Pointed {
 		t.Errorf("wrong TXT: %+v", status)
 	}
-	if r := status.Records[0]; r.Type != "TXT" || *r.OK || len(r.Found) != 1 || r.Found[0] != "wit-verify-wrong" || r.Value != token {
+	if r := status.Records[0]; r.Type != "TXT" || *r.OK || len(r.Found) != 1 || r.Found[0] != "redcommerce-verify-wrong" || r.Value != token {
 		t.Errorf("TXT record result: %+v", r)
 	}
 
@@ -257,7 +257,7 @@ func TestVerifyAcceptsTheTargetAddresses(t *testing.T) {
 	e.expect(200, "PUT", "/tenants/ten-teknika/domain", e.admin, map[string]any{"domain": "teknika-store.com"})
 	token := e.tenant("ten-teknika").DomainToken
 	dns.set(func(f *fakeDNS) {
-		f.txt["_wit-commerce.teknika-store.com"] = []string{token}
+		f.txt["_redcommerce.teknika-store.com"] = []string{token}
 		f.hosts["teknika-store.com"] = []string{"203.0.113.10"}
 	})
 	if status := e.checkDomain(e.admin, "ten-teknika"); !status.Verified {
@@ -291,7 +291,7 @@ func TestOnlyVerifiedDomainsServeAStore(t *testing.T) {
 	}
 	token := e.tenant("ten-teknika").DomainToken
 	dns.set(func(f *fakeDNS) {
-		f.txt["_wit-commerce.www.teknika-store.com"] = []string{token}
+		f.txt["_redcommerce.www.teknika-store.com"] = []string{token}
 		f.cname["www.teknika-store.com"] = "teknika.shops.example.com."
 	})
 	e.checkDomain(e.admin, "ten-teknika")

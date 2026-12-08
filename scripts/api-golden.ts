@@ -304,7 +304,7 @@ run('tenants/setDisplayCurrencies refused', currencies(['XYZ']), 'usr-andi')
 // Custom domains, on the brand that has none so the cases above keep their rows.
 const teknika = 'ten-teknika'
 const setDomain = (domain: string | null) =>
-  ({ type: 'tenants/setDomain' as const, tenantId: teknika, domain, token: 'wit-verify-golden' })
+  ({ type: 'tenants/setDomain' as const, tenantId: teknika, domain, token: 'redcommerce-verify-golden' })
 run('tenants/verifyDomain refused without a domain', { type: 'tenants/verifyDomain', tenantId: teknika })
 run('tenants/setDomain refused when invalid', setDomain('localhost'))
 run('tenants/setDomain refused when taken', setDomain('www.aruna.id'))

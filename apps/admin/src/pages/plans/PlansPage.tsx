@@ -225,7 +225,7 @@ function PlanCard({
         <CardDescription>
           {plan.updatedAt
             ? `Saved ${fmtAgo(plan.updatedAt, now)} by ${userName(plan.updatedBy ?? '')}.`
-            : 'The numbers WIT Commerce ships with. Change them to suit this platform.'}
+            : 'The numbers RedCommerce ships with. Change them to suit this platform.'}
         </CardDescription>
       </CardHeader>
       <CardContent>

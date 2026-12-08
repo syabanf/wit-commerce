@@ -7,7 +7,7 @@ import { customDomain, storeHost, storeOrigin } from '../src/storeUrl.ts'
 
 const meta = { by: 'usr-andi', at: '2026-10-05T10:00:00+07:00' }
 const teknika = (state: ReturnType<typeof seedState>) => state.tenants.find((t) => t.id === 'ten-teknika')!
-const setDomain = (domain: string | null, token = 'wit-verify-test') => ({
+const setDomain = (domain: string | null, token = 'redcommerce-verify-test') => ({
   type: 'tenants/setDomain' as const,
   tenantId: 'ten-teknika',
   domain,
@@ -43,7 +43,7 @@ describe('tenants/setDomain and tenants/verifyDomain', () => {
     const set = reduce(seedState(), { action: setDomain('www.teknika-store.com'), meta })
     assert.equal(teknika(set).domain, 'www.teknika-store.com')
     assert.equal(teknika(set).domainVerified, false)
-    assert.equal(teknika(set).domainToken, 'wit-verify-test')
+    assert.equal(teknika(set).domainToken, 'redcommerce-verify-test')
     const verified = reduce(set, { action: { type: 'tenants/verifyDomain', tenantId: 'ten-teknika' }, meta })
     assert.equal(teknika(verified).domainVerified, true)
     assert.equal(teknika(verified).domainVerifiedAt, meta.at)
@@ -102,10 +102,10 @@ describe('domainRecords', () => {
     assert.deepEqual(
       records.map((r) => [r.type, r.name, r.value]),
       [
-        ['TXT', '_wit-commerce.www.tokosaya.com', 't'],
+        ['TXT', '_redcommerce.www.tokosaya.com', 't'],
         ['CNAME', 'www.tokosaya.com', 'lari.localhost'],
       ],
     )
-    assert.match(newDomainToken(), /^wit-verify-[0-9a-f]{32}$/)
+    assert.match(newDomainToken(), /^redcommerce-verify-[0-9a-f]{32}$/)
   })
 })
