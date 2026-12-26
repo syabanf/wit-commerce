@@ -91,19 +91,23 @@ export const en = {
   'shell.demo.inTheme': '{store} in {theme}',
   'shell.demo.preview': 'preview',
   'shell.demo.viewIn': 'View in',
+  'shell.demo.themes': 'Switch theme',
   'shell.demo.demos': 'Demos',
   'shell.demo.all': 'All demos',
   'shell.theme.theme1': 'Theme 1 · Marketplace',
   'shell.theme.theme2': 'Theme 2 · Showcase',
+  'shell.theme.theme3': 'Theme 3 · Lookbook',
   'shell.theme.theme1.description':
     'Search-first marketplace: category sidebar, deals countdown, dense product rows. Fits large catalogs.',
   'shell.theme.theme2.description':
     'Bold showcase on desktop and an editorial look on phones, with a shopping assistant chat. Fits curated catalogs.',
+  'shell.theme.theme3.description':
+    'Editorial lookbook: shoppable looks with sizes on a hanging rail, and every piece on one sideways rail. Fits fashion.',
   'shell.hub.pageTitle': 'RedCommerce · Storefront demo',
   'shell.hub.kicker': 'RedCommerce · storefront demo',
-  'shell.hub.title': 'Two themes, three brands, one platform',
+  'shell.hub.title': 'Three themes, three brands, one platform',
   'shell.hub.text':
-    'Every store reads the same catalog, prices, payment types and promotions. The brand guideline sets the colours and the theme sets the layout. Open a store, or view any store in the other theme.',
+    'Every store reads the same catalog, prices, payment types and promotions. The brand guideline sets the colours and the theme sets the layout. Open a store, or view any store in another theme.',
   'shell.hub.themes': 'Themes',
   'shell.hub.liveOn': 'Live on: {stores}',
   'shell.hub.noStore': 'no store yet',
@@ -225,19 +229,23 @@ export const id: Record<keyof typeof en, string> = {
   'shell.demo.inTheme': '{store} dengan {theme}',
   'shell.demo.preview': 'pratinjau',
   'shell.demo.viewIn': 'Lihat di',
+  'shell.demo.themes': 'Ganti tema',
   'shell.demo.demos': 'Demo',
   'shell.demo.all': 'Semua demo',
   'shell.theme.theme1': 'Tema 1 · Marketplace',
   'shell.theme.theme2': 'Tema 2 · Showcase',
+  'shell.theme.theme3': 'Tema 3 · Lookbook',
   'shell.theme.theme1.description':
     'Marketplace yang mengutamakan pencarian: sidebar kategori, hitung mundur promo, deretan produk yang padat. Cocok untuk katalog besar.',
   'shell.theme.theme2.description':
     'Tampilan showcase yang tegas di desktop dan gaya editorial di ponsel, dengan chat asisten belanja. Cocok untuk katalog pilihan.',
+  'shell.theme.theme3.description':
+    'Lookbook editorial: padu padan yang bisa dibeli lengkap dengan ukurannya di gantungan, dan semua item di satu gantungan yang digeser ke samping. Cocok untuk fashion.',
   'shell.hub.pageTitle': 'RedCommerce · Demo toko',
   'shell.hub.kicker': 'RedCommerce · demo toko',
-  'shell.hub.title': 'Dua tema, tiga merek, satu platform',
+  'shell.hub.title': 'Tiga tema, tiga merek, satu platform',
   'shell.hub.text':
-    'Setiap toko memakai katalog, harga, metode pembayaran, dan promo yang sama. Panduan merek mengatur warna, tema mengatur tata letak. Buka sebuah toko, atau lihat toko mana pun dengan tema lainnya.',
+    'Setiap toko memakai katalog, harga, metode pembayaran, dan promo yang sama. Panduan merek mengatur warna, tema mengatur tata letak. Buka sebuah toko, atau lihat toko mana pun dengan tema lain.',
   'shell.hub.themes': 'Tema',
   'shell.hub.liveOn': 'Dipakai oleh: {stores}',
   'shell.hub.noStore': 'belum ada toko',

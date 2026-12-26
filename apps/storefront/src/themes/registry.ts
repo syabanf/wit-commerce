@@ -2,6 +2,7 @@ import type { StorefrontTheme, Tenant } from '@rc/types'
 import { STOREFRONT_THEME_LABEL } from '@rc/types'
 import { theme1 } from './theme1'
 import { theme2 } from './theme2'
+import { theme3 } from './theme3'
 import type { ThemeModule } from './types'
 import { usePersisted } from '../lib/storage'
 import { useShop } from '../state/shop'
@@ -11,15 +12,18 @@ import { type MessageKey, t } from '../i18n'
 export const THEMES: Record<StorefrontTheme, { id: StorefrontTheme; name: string }> = {
   theme1: { id: 'theme1', name: STOREFRONT_THEME_LABEL.theme1 },
   theme2: { id: 'theme2', name: STOREFRONT_THEME_LABEL.theme2 },
+  theme3: { id: 'theme3', name: STOREFRONT_THEME_LABEL.theme3 },
 }
 
 const THEME_LABEL: Record<StorefrontTheme, MessageKey> = {
   theme1: 'shell.theme.theme1',
   theme2: 'shell.theme.theme2',
+  theme3: 'shell.theme.theme3',
 }
 const THEME_DESCRIPTION: Record<StorefrontTheme, MessageKey> = {
   theme1: 'shell.theme.theme1.description',
   theme2: 'shell.theme.theme2.description',
+  theme3: 'shell.theme.theme3.description',
 }
 
 /** "Theme 1 · Marketplace" in the shopper's language. */
@@ -28,7 +32,7 @@ export const themeLabel = (theme: StorefrontTheme) => t(THEME_LABEL[theme] ?? TH
 export const themeShortName = (theme: StorefrontTheme) => themeLabel(theme).split(' · ')[0]!
 export const themeDescription = (theme: StorefrontTheme) => t(THEME_DESCRIPTION[theme] ?? THEME_DESCRIPTION.theme1)
 
-const THEME_MODULES: Record<StorefrontTheme, ThemeModule> = { theme1, theme2 }
+const THEME_MODULES: Record<StorefrontTheme, ThemeModule> = { theme1, theme2, theme3 }
 
 export const DEFAULT_THEME: StorefrontTheme = 'theme1'
 

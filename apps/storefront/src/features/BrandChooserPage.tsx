@@ -109,6 +109,38 @@ function Wireframe({ theme }: { theme: StorefrontTheme }) {
       </div>
     )
   }
+  if (theme === 'theme3') {
+    return (
+      <div aria-hidden="true" className="space-y-2 rounded-2xl p-3 bg-surface-2">
+        <div className="gap-2 flex items-center">
+          <span className="h-3 w-10 rounded-full bg-ink/70" />
+          <span className="h-2 w-6 rounded-full bg-ink/25" />
+          <span className="h-2 w-6 rounded-full bg-ink/25" />
+          <span className="ml-auto h-3 w-12 rounded-full bg-card" />
+        </div>
+        <div className="gap-2 grid grid-cols-2">
+          <span className="gap-1.5 grid">
+            <span className="h-4 w-3/4 rounded-full bg-ink/60" />
+            <span className="h-14 rounded-lg bg-card" />
+          </span>
+          <span className="gap-1.5 grid content-start">
+            <span className="h-px bg-ink/50" />
+            <span className="gap-1.5 grid grid-cols-3">
+              {Array.from({ length: 3 }, (_, i) => (
+                <span key={i} className="h-10 rounded-md bg-card" />
+              ))}
+            </span>
+            <span className="h-3 rounded-full bg-info/60" />
+          </span>
+        </div>
+        <div className="gap-1.5 flex items-start border-t border-ink/40 pt-1.5">
+          {Array.from({ length: 7 }, (_, i) => (
+            <span key={i} className={cn('h-8 flex-1 rounded-md bg-card', i === 2 && 'ring-2 ring-info/60')} />
+          ))}
+        </div>
+      </div>
+    )
+  }
   return (
     <div aria-hidden="true" className="space-y-2 rounded-2xl p-3 bg-surface-2">
       <div className="space-y-2 rounded-xl p-2 bg-info/15">
@@ -131,9 +163,9 @@ function Wireframe({ theme }: { theme: StorefrontTheme }) {
   )
 }
 
-const otherTheme = (t: Tenant): StorefrontTheme => THEME_IDS.find((id) => id !== t.brand.theme) ?? 'theme1'
+const otherThemes = (t: Tenant): StorefrontTheme[] => THEME_IDS.filter((id) => id !== t.brand.theme)
 
-/** `/`: the demo hub. Both themes, every demo store, and the flows worth trying. */
+/** `/`: the demo hub. Every theme, every demo store, and the flows worth trying. */
 export function BrandChooserPage() {
   const { state } = useStore()
   useTitle(t('shell.hub.pageTitle'))
@@ -164,7 +196,7 @@ export function BrandChooserPage() {
           <h2 id="themes-h" className="text-xl font-bold">
             {t('shell.hub.themes')}
           </h2>
-          <ul className="mt-4 gap-4 md:grid-cols-2 grid grid-cols-1">
+          <ul className="mt-4 gap-4 md:grid-cols-2 lg:grid-cols-3 grid grid-cols-1">
             {THEME_IDS.map((theme) => {
               const live = using(theme)
               const lead = live[0] ?? tenants[0]!
@@ -243,12 +275,15 @@ export function BrandChooserPage() {
                     {t('shell.hub.visit')}
                     <ArrowRight className="size-4" aria-hidden="true" />
                   </Link>
-                  <Link
-                    to={`${paths.home(tenant.subdomain)}?theme=${otherTheme(tenant)}`}
-                    className="h-10 px-4 text-sm font-semibold inline-flex items-center rounded-full border border-border hover:bg-surface"
-                  >
-                    {t('shell.demo.viewIn')} {themeShortName(otherTheme(tenant))}
-                  </Link>
+                  {otherThemes(tenant).map((theme) => (
+                    <Link
+                      key={theme}
+                      to={`${paths.home(tenant.subdomain)}?theme=${theme}`}
+                      className="h-10 px-4 text-sm font-semibold inline-flex items-center rounded-full border border-border hover:bg-surface"
+                    >
+                      {t('shell.demo.viewIn')} {themeShortName(theme)}
+                    </Link>
+                  ))}
                 </div>
               </li>
             ))}

@@ -72,16 +72,19 @@ export const TONE_OF_VOICE_LABEL: Record<ToneOfVoice, string> = {
 }
 
 /** Storefront look. Every theme reads the same brand tokens and page content. */
-export type StorefrontTheme = 'theme1' | 'theme2'
+export type StorefrontTheme = 'theme1' | 'theme2' | 'theme3'
 export const STOREFRONT_THEME_LABEL: Record<StorefrontTheme, string> = {
   theme1: 'Theme 1 · Marketplace',
   theme2: 'Theme 2 · Showcase',
+  theme3: 'Theme 3 · Lookbook',
 }
 export const STOREFRONT_THEME_DESCRIPTION: Record<StorefrontTheme, string> = {
   theme1:
     'Search-first marketplace: category sidebar, deals countdown, dense product rows. Fits large catalogs.',
   theme2:
     'Bold showcase on desktop and an editorial look on phones, with a shopping assistant chat. Fits curated catalogs.',
+  theme3:
+    'Editorial lookbook: shoppable looks with sizes on a hanging rail, and every piece on one sideways rail. Fits fashion.',
 }
 
 export type RadiusScale = 'sharp' | 'soft' | 'round'

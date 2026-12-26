@@ -80,6 +80,21 @@
     --sf-pill: 2px;
     --sf-sticky-top: 6.5rem;
   }
+  /* Theme 3 · Lookbook: white page, editorial serif display, thin rules, pill controls. */
+  .sf-root[data-theme='theme3'] {
+    --sf-canvas: var(--sf-bg);
+    --sf-card-radius: 4px;
+    --sf-tile-radius: 2px;
+    --sf-card-border: var(--sf-line);
+    --sf-card-shadow: none;
+    --sf-display: 'Cormorant Garamond', ui-serif, Georgia, 'Times New Roman', serif;
+    --sf-cta-radius: 9999px;
+    --sf-pill: 9999px;
+    --sf-sticky-top: 5.5rem;
+    --lb-paper: color-mix(in srgb, var(--sf-text) 4%, var(--sf-bg));
+    background-image: none;
+  }
+
   @media (min-width: 768px) {
     .sf-root[data-theme='theme2'] {
       --sf-card-radius: var(--sf-radius);
@@ -88,6 +103,49 @@
       --sf-cta-radius: var(--sf-btn-radius);
       --sf-pill: 9999px;
     }
+  }
+}
+
+/* Theme 3: the serif display face, set light and tight like a magazine headline. */
+@utility lb-display {
+  font-family: var(--sf-display);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+@utility lb-paper {
+  background-color: var(--lb-paper);
+}
+
+@keyframes lb-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+/* A piece rising off its hanger when a shopper takes it from the rail. */
+@keyframes lb-lift {
+  from {
+    opacity: 0.3;
+    transform: translateY(28px) rotate(4deg) scale(0.9);
+  }
+  60% {
+    transform: translateY(-6px) rotate(-2deg) scale(1.01);
+  }
+}
+/* The added piece dropping into the bag: --lb-dx and --lb-dy point at the bag. */
+@keyframes lb-into-bag {
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--lb-dx), var(--lb-dy)) scale(0.1) rotate(-10deg);
+  }
+}
+@keyframes lb-bump {
+  40% {
+    transform: scale(1.18);
   }
 }
 
@@ -155,6 +213,9 @@
   [data-theme='theme2'] & {
     --sf-chat-top: 7rem;
     --sf-chat-bottom: 4.5rem;
+  }
+  [data-theme='theme3'] & {
+    --sf-chat-top: 5rem;
   }
   @media (min-width: 768px) {
     --sf-chat-top: calc(var(--sf-sticky-top) + 0.5rem);
