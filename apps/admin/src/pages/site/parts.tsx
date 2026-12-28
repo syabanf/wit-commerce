@@ -1,7 +1,8 @@
+import { slugify } from '@rc/fixtures'
 import { cn } from '@rc/ui'
 import { Check, Store } from 'lucide-react'
-import { type CSSProperties, type ReactNode, useEffect } from 'react'
-import { Link } from 'react-router'
+import { type CSSProperties, type FormEvent, type ReactNode, useEffect, useState } from 'react'
+import { Link, useNavigate } from 'react-router'
 import { useAuth } from '../../auth/auth'
 import { markEntered } from '../../auth/entry'
 import { OFFICES } from './company'
@@ -19,6 +20,21 @@ export function usePageMeta(title: string, description: string) {
       meta?.setAttribute('content', before.description)
     }
   }, [title, description])
+}
+
+/**
+ * State for a "name your store" form: the typed name, the subdomain it would get, and a submit that
+ * continues to sign-up with the name filled in.
+ */
+export function useStoreClaim() {
+  const navigate = useNavigate()
+  const [name, setName] = useState('')
+  const sub = slugify(name).slice(0, 30).replace(/-+$/, '')
+  const submit = (e: FormEvent) => {
+    e.preventDefault()
+    navigate(name.trim() ? `/start?name=${encodeURIComponent(name.trim())}` : '/start')
+  }
+  return { name, setName, sub, submit }
 }
 
 /** Inline style for a hero child that rises in at step `i`. */

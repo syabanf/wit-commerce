@@ -36,6 +36,22 @@
   outline-offset: 2px;
 }
 
+/* The red scroll story: white focus rings on red, and a cue that runs down its track. */
+.landing-root .story :focus-visible {
+  outline-color: white;
+}
+@keyframes site-story-cue {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(200%);
+  }
+}
+.landing-root .story-cue {
+  animation: site-story-cue 1.6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+
 /* Scroll reveal: Reveal sets data-shown once the element enters the viewport. */
 .landing-root .reveal {
   opacity: 0;
@@ -148,6 +164,7 @@
     transition: none;
   }
   .landing-root .rise,
+  .landing-root .story-cue,
   .landing-root .marquee-track,
   .landing-root .blob {
     animation: none;

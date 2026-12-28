@@ -1,8 +1,7 @@
-import { slugify } from '@rc/fixtures'
 import { INDUSTRY_LABEL } from '@rc/types'
 import { ArrowRight, Boxes, Check, CreditCard, type LucideIcon, MousePointerClick, Users } from 'lucide-react'
-import { type FormEvent, lazy, Suspense, useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { lazy, Suspense } from 'react'
+import { Link } from 'react-router'
 import { STORE_ROOT } from '../../lib/storefront'
 import {
   buttonClass,
@@ -14,9 +13,11 @@ import {
   riseAt,
   SectionHead,
   usePageMeta,
+  useStoreClaim,
   ConsoleLink,
 } from './parts'
 import { Reveal } from './Reveal'
+import { ScrollStory } from './ScrollStory'
 import { SiteLayout } from './SiteLayout'
 
 // three.js is large; it loads after the page paints, and only on this page.
@@ -53,6 +54,7 @@ export function HomePage() {
         ]}
       />
       <FeatureStrip />
+      <ScrollStory />
       <SolutionsTeaser />
       <Assistant />
       <CtaBand />
@@ -126,13 +128,7 @@ function Hero() {
 
 /** Type a store name and see the address it gets, then continue to sign-up with it filled in. */
 function ClaimForm() {
-  const navigate = useNavigate()
-  const [name, setName] = useState('')
-  const sub = slugify(name).slice(0, 30).replace(/-+$/, '')
-  const submit = (e: FormEvent) => {
-    e.preventDefault()
-    navigate(name.trim() ? `/start?name=${encodeURIComponent(name.trim())}` : '/start')
-  }
+  const { name, setName, sub, submit } = useStoreClaim()
   return (
     <form onSubmit={submit} className="mt-8 max-w-lg">
       <label htmlFor="claim-name" className="sr-only">
